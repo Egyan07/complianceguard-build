@@ -39,3 +39,8 @@ wrangler.jsonc
 wrangler.toml
 # Workspace scratch: build logs, review shots, capture scripts
 .impeccable/
+
+# Installed agent skills, local to this machine
+.agents/
+.claude/
+skills-lock.json
