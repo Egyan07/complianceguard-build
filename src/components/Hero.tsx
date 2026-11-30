@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { DOWNLOAD_URL, VERSION } from "@/lib/site";
 import { trackConversion } from "@/lib/analytics";
@@ -26,19 +27,27 @@ const ROWS: { id: string; value: string; open?: boolean }[] = [
   { id: "CC7.1", value: "8d2e55…90ba" },
 ];
 
-function Pack() {
+type PackProps = {
+  at: string;
+  hashShort: string;
+  stamping: boolean;
+  onReseal: () => void;
+};
+
+function Pack({ at, hashShort, stamping, onReseal }: PackProps) {
   return (
-    <div className="hero-deck" aria-hidden="true">
-      <div className="hero-sheet b5" />
-      <div className="hero-sheet b4" />
-      <div className="hero-sheet b3" />
-      <div className="hero-sheet b2" />
+    <>
+    <div className="hero-deck">
+      <div className="hero-sheet b5" aria-hidden="true" />
+      <div className="hero-sheet b4" aria-hidden="true" />
+      <div className="hero-sheet b3" aria-hidden="true" />
+      <div className="hero-sheet b2" aria-hidden="true" />
       <div className="hero-sheet front">
-        <div className="pack-head">
+        <div className="pack-head" aria-hidden="true">
           <span>
             <b>EVIDENCE PACK</b> / SOC 2
           </span>
-          <span>2026-11-27 10:42 UTC</span>
+          <span>{at}</span>
         </div>
         <div className="pack-title">Coverage, sealed.</div>
         <div className="pack-num">
@@ -59,20 +68,56 @@ function Pack() {
             </span>
           ))}
         </div>
-        <div className="pack-foot">
-          <span>SHA256 9F3A1C…C21D</span>
+        <div className="pack-foot" aria-hidden="true">
+          <span>{hashShort}</span>
           <span>ED25519 SIGNED</span>
         </div>
-        <div className="pack-seal">
-          <span className="ring" />
+        <button
+          type="button"
+          className="pack-seal"
+          data-stamping={stamping ? "true" : undefined}
+          onClick={onReseal}
+          aria-label="Re-seal this sample pack"
+        >
+          <span className="ring" aria-hidden="true" />
           <b>SEALED</b>
-        </div>
+        </button>
       </div>
     </div>
+    </>
   );
 }
 
 export function Hero() {
+  const [at, setAt] = useState("2026-11-27 10:42 UTC");
+  const [fingerprint, setFingerprint] = useState("9f3a1c4e7b02d18a5c63…c21d");
+  const [stamping, setStamping] = useState(false);
+  const [note, setNote] = useState("");
+
+  const hashShort = `SHA256 ${fingerprint.slice(0, 6).toUpperCase()}…${fingerprint
+    .slice(-4)
+    .toUpperCase()}`;
+
+  /** Press the seal again: new moment, new fingerprint, same pack. */
+  const reseal = () => {
+    const now = new Date();
+    const p = (n: number) => String(n).padStart(2, "0");
+    const stamp = `${now.getUTCFullYear()}-${p(now.getUTCMonth() + 1)}-${p(
+      now.getUTCDate(),
+    )} ${p(now.getUTCHours())}:${p(now.getUTCMinutes())} UTC`;
+    const hex = Array.from(
+      { length: 24 },
+      () => "0123456789abcdef"[Math.floor(Math.random() * 16)],
+    ).join("");
+
+    setAt(stamp);
+    setFingerprint(`${hex.slice(0, 20)}…${hex.slice(-4)}`);
+    setNote(`Pack re-sealed at ${stamp}.`);
+    setStamping(false);
+    requestAnimationFrame(() => setStamping(true));
+    window.setTimeout(() => setStamping(false), 720);
+  };
+
   return (
     <section data-hero className="relative overflow-hidden pt-16">
       <div className="container-wide">
@@ -116,7 +161,10 @@ export function Hero() {
 
           <div className="hero-stage">
             <div className="hero-glow" aria-hidden />
-            <Pack />
+            <Pack at={at} hashShort={hashShort} stamping={stamping} onReseal={reseal} />
+            <p className="sr-only" aria-live="polite">
+              {note}
+            </p>
 
             <div className="hero-card c1" aria-hidden="true">
               <div className="k">CRITERIA EVIDENCED</div>
@@ -138,7 +186,7 @@ export function Hero() {
 
             <div className="hero-card c3" aria-hidden="true">
               <div className="k">PACK FINGERPRINT</div>
-              <div className="h">9f3a1c4e7b02d18a5c63…c21d</div>
+              <div className="h">{fingerprint}</div>
             </div>
           </div>
         </div>

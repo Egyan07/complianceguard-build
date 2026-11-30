@@ -1,5 +1,5 @@
 /**
- * The product, shown rather than described: two screens at full width,
+ * The product, shown rather than described: three screens at full width,
  * alternating with their explanation, then four capabilities as ruled rows.
  * Screenshots carry the section; there are no icon tiles.
  */
