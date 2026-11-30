@@ -2,7 +2,10 @@ import { useId } from "react";
 
 /**
  * Canonical brand mark — self-contained SVG (no external asset).
- * Azure gradient tile + shield-check glyph, matching the favicon family.
+ * Azure gradient tile + CG glyph, matching the favicon family.
+ *
+ * This is a brand asset, not a system token: it keeps its azure gradient in
+ * every world, including the current black-and-paper one.
  */
 export function LogoMark({ size = 24 }: { size?: number }) {
   // The gradient id must be unique per instance: the mark renders in both the
@@ -15,7 +18,7 @@ export function LogoMark({ size = 24 }: { size?: number }) {
       viewBox="0 0 512 512"
       fill="none"
       aria-hidden="true"
-      style={{ display: "block" }}
+      style={{ display: "block", flexShrink: 0 }}
     >
       <defs>
         <linearGradient

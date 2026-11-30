@@ -3,7 +3,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { VERSION, buildMeta } from "@/lib/site";
 
@@ -27,7 +26,38 @@ const entries: {
   bullets: string[];
 }[] = [
   {
-    date: "September 2026",
+    date: "2026-11-26",
+    version: "v4.3.2",
+    title: "An install count you can defend",
+    tags: [{ label: "Added", tone: "blue" }],
+    bullets: [
+      "Release builds now count installs instead of guessing them from download numbers, which mostly count updater metadata: one anonymous ping a day carrying a random install id, the version, the platform and the architecture.",
+      "It carries no hostname, username, IP address or evidence data, the first run says plainly that it is on, CG_TELEMETRY_ENABLED=0 stops it for good, and enterprise licences never send anything.",
+    ],
+  },
+  {
+    date: "2026-11-14",
+    version: "v4.3.1",
+    title: "NIST evidence in scheduled collection",
+    tags: [{ label: "Fixed", tone: "green" }],
+    bullets: [
+      "Scheduled collection left NIST out: it processed the first four frameworks only, so a NIST evaluation on the desktop had no evidence to score. It now records the fifth as well.",
+      "The completion notification reports the real framework count instead of a hardcoded four.",
+    ],
+  },
+  {
+    date: "2026-11-14",
+    version: "v4.3.0",
+    title: "NIST CSF 2.0 as a fifth framework",
+    tags: [{ label: "Added", tone: "blue" }],
+    bullets: [
+      "NIST CSF 2.0 ships alongside SOC 2, ISO 27001, HIPAA and GDPR: subcategories across Govern, Identify, Protect, Detect, Respond and Recover, in the desktop framework browser and on the web Frameworks page.",
+      "NIST evaluations score from stored evidence exactly like the other four, in desktop and web mode, with dashboard, trend, sidebar, history and deep links.",
+      "Golden subcategory-ID suites and a control-to-evidence mapping document ship with the table.",
+    ],
+  },
+  {
+    date: "2026-09-13",
     version: "v4.2.4",
     title: "Web mode grows up",
     tags: [
@@ -44,7 +74,7 @@ const entries: {
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-12",
     version: "v4.2.3",
     title: "Readability and launch polish",
     tags: [{ label: "Fixed", tone: "green" }],
@@ -56,7 +86,7 @@ const entries: {
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-12",
     version: "v4.2.2",
     title: "Every framework, everywhere",
     tags: [
@@ -71,7 +101,7 @@ const entries: {
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-12",
     version: "v4.2.1",
     title: "Taxonomy correctness release",
     tags: [
@@ -87,7 +117,7 @@ const entries: {
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-10",
     version: "v4.2.0",
     title: "Scale-safe rate limiting",
     tags: [{ label: "Security", tone: "red" }],
@@ -96,7 +126,7 @@ const entries: {
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-09",
     version: "v4.1.1",
     title: "API docs gated",
     tags: [{ label: "Security", tone: "red" }],
@@ -105,19 +135,19 @@ const entries: {
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-09",
     version: "v4.1.0",
     title: "Web session hardening",
     tags: [{ label: "Security", tone: "red" }],
     bullets: [
-      "The browser access token is held in memory only; the persistent session is an HttpOnly, SameSite=Strict refresh cookie, and page reloads silently re-authenticate through it.",
+      "The browser access token is held in memory only. The persistent session is an HttpOnly, SameSite=Strict refresh cookie, and page reloads silently re-authenticate through it.",
       "The Prometheus /metrics endpoint serves loopback scrapes only unless internal scraper subnets are explicitly allowed, and nginx blocks it from the public internet.",
       "Password-reset and email-verification tokens are stored as SHA-256 hashes, so a database read leak no longer yields usable links.",
       "Production deployments scaled to multiple workers refuse to start without shared rate-limit storage, duplicate machine syncs are resolved by a database constraint instead of a count-then-insert race, and the Electron app refuses to persist tokens when no OS keychain is available rather than downgrading to unsafe storage.",
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-05",
     version: "v4.0.0",
     title: "License security and honest states",
     tags: [
@@ -131,7 +161,7 @@ const entries: {
     ],
   },
   {
-    date: "September 2026",
+    date: "2026-09-03",
     version: "v3.9.0",
     title: "One design system across the app",
     tags: [{ label: "Design", tone: "blue" }],
@@ -143,7 +173,7 @@ const entries: {
     ],
   },
   {
-    date: "August 2026",
+    date: "2026-08-20",
     version: "v3.8.0",
     title: "Electron processing test suite + release CI hardening",
     tags: [
@@ -158,7 +188,7 @@ const entries: {
     ],
   },
   {
-    date: "August 2026",
+    date: "2026-08-16",
     version: "v3.7.0",
     title: "One authoritative evidence vocabulary & production integrity",
     tags: [
@@ -173,7 +203,7 @@ const entries: {
     ],
   },
   {
-    date: "August 2026",
+    date: "2026-08-14",
     version: "v3.6.0",
     title: "GDPR framework, full-stack E2E, and major performance wins",
     tags: [{ label: "Feature", tone: "blue" }],
@@ -186,7 +216,7 @@ const entries: {
     ],
   },
   {
-    date: "August 2026",
+    date: "2026-08-12",
     version: "v3.5.1",
     title: "SOC 2 controls aligned to the real 54-control framework",
     tags: [{ label: "Fixed", tone: "green" }],
@@ -197,7 +227,7 @@ const entries: {
     ],
   },
   {
-    date: "July 2026",
+    date: "2026-07-14",
     version: "v3.5.0",
     title: "Premium SOC 2 readiness report + auditor-grade features",
     tags: [{ label: "Feature", tone: "blue" }],
@@ -205,13 +235,13 @@ const entries: {
       "Premium report redesign: the exported PDF is now a polished SOC 2 Readiness Assessment with an Apple-style layout, spacious cover, assessment statement with scope and methodology, and a recomputable SHA-256 report fingerprint.",
       "Auditor-grade control detail: every control shows its objective, the evidence collected (with dates), the evidence still required, and prioritized remediation, plus a complete evidence register.",
       "Trust Services Criteria: the report maps controls to SOC 2 TSC categories, lists the criteria in scope, and titles itself from the framework being assessed.",
-      "System Description: describe infrastructure, software, people, data, and subservice organizations in report settings; renders as a dedicated SOC 2-style section.",
-      "Remediation ownership: assign an owner and target date to any control; shown per control and in a prioritized Remediation Roadmap.",
-      "Engagement type: choose SOC 2 Type I or Type II with an assessment period; the report frames evidence for operating-effectiveness readiness.",
+      "System Description: describe infrastructure, software, people, data, and subservice organizations in report settings. Renders as a dedicated SOC 2-style section.",
+      "Remediation ownership: assign an owner and target date to any control. Shown per control and in a prioritized Remediation Roadmap.",
+      "Engagement type: choose SOC 2 Type I or Type II with an assessment period. The report frames evidence for operating-effectiveness readiness.",
     ],
   },
   {
-    date: "July 2026",
+    date: "2026-07-05",
     version: "v3.4.0",
     title: "Email verification, HttpOnly refresh tokens, and security hardening",
     tags: [
@@ -230,7 +260,7 @@ const entries: {
     ],
   },
   {
-    date: "June 2026",
+    date: "2026-06-04",
     version: "v3.3.1",
     title: "Cross-platform release polish",
     tags: [{ label: "Feature", tone: "blue" }],
@@ -240,7 +270,7 @@ const entries: {
     ],
   },
   {
-    date: "June 2026",
+    date: "2026-06-04",
     version: "v3.3.0",
     title: "ComplianceGuard comes to macOS",
     tags: [{ label: "Feature", tone: "blue" }],
@@ -251,7 +281,7 @@ const entries: {
     ],
   },
   {
-    date: "May 2026",
+    date: "2026-05-17",
     version: "v3.2.0",
     title: "Enterprise air-gapped tier, multi-framework scoring, premium UI overhaul",
     tags: [
@@ -275,7 +305,7 @@ const entries: {
       "Auth additions: GET /auth/me, POST /auth/resend-verification, PATCH /auth/profile, DELETE /auth/account (GDPR Article 17 hard-delete with password confirmation)",
       "Evidence search and status filter: ?status= and ?search= params on GET /api/v1/evidence/items. GET /evidence/items/{id}/controls returns mapped SOC 2 controls",
       "Railway one-click deploy via railway.toml at repo root",
-      "Alembic migration 3cef531bbe2e creates audit_log, enterprise_config, user_roles; seeds first admin; idempotent on SQLite",
+      "Alembic migration 3cef531bbe2e creates audit_log, enterprise_config, user_roles. Seeds first admin. Idempotent on SQLite",
       "Fixed duplicate framework selector: Dashboard ToggleButtonGroup removed. Framework selection now lives exclusively in the sidebar URL-param flow",
       "Fixed auth API routing: 7 call sites corrected from /api/auth/* to /api/v1/auth/*",
       "Fixed naive datetime in compliance service: 4 datetime.now() calls replaced with timezone-aware equivalents",
@@ -304,7 +334,7 @@ const entries: {
       "SOC 2 controls: 1,200-line Python constructor replaced by soc2_controls.yaml, so content edits no longer require a deployment",
       "Dashboard decomposition: the 506-line Dashboard.tsx split into useDashboard hook, DashboardHeader, and CollectionSummary",
       "Frontend routing: useState page switcher replaced with react-router HashRouter (works in Electron file:// and web)",
-      "Email verification enforced on all authenticated endpoints; get_current_user_unverified added for verification-flow only",
+      "Email verification enforced on all authenticated endpoints. get_current_user_unverified added for verification-flow only",
       "N+1 query fixed on evidence collection status endpoint via selectinload",
       "Log path sanitisation: handlers log basename only, never the full host path",
     ],
@@ -351,7 +381,7 @@ const entries: {
       "Machine sync API: POST /api/v1/machines/sync registers and updates machine snapshots, enforcing tier limits (Free=1, Pro=10, Enterprise=unlimited)",
       "Fleet stats API: GET /api/v1/machines/fleet-stats and GET /api/v1/machines (Pro-gated)",
       "Sync to Cloud button on the Electron Dashboard when cloud sync is configured",
-      "Cloud Sync settings section in Electron Settings; JWT tokens stored in SQLite",
+      "Cloud Sync settings section in Electron Settings. JWT tokens stored in SQLite",
       "New machines table with Alembic migration 2b7e3f4a9c1d",
       "17 new tests added, taking the total to 355",
     ],
@@ -460,7 +490,7 @@ const entries: {
     tags: [{ label: "Fixed", tone: "green" }],
     bullets: [
       "Added missing vite-env.d.ts type reference (broke import.meta.env on CI)",
-      "Fixed Page type mismatch on onNavigate; removed unused tier variable in ComplianceScore",
+      "Fixed Page type mismatch on onNavigate. Removed unused tier variable in ComplianceScore",
       "Updated ComplianceScore test to match free-tier gating behaviour",
       "README rewritten for the dual-mode (Desktop + Web/Docker) architecture",
     ],
@@ -495,7 +525,7 @@ const entries: {
     ],
     bullets: [
       "Complete brand redesign: a clean flat SaaS identity replacing the dark/glow/shield/circuit aesthetic",
-      "New logo, banner, favicon, and tray icons; Material UI theme overhauled (primary #2563EB, secondary #10B981)",
+      "New logo, banner, favicon, and tray icons. Material UI theme overhauled (primary #2563EB, secondary #10B981)",
       "React ErrorBoundary wraps all page content to prevent white-screen crashes",
       "Frontend test suite: 25+ Vitest tests with @testing-library/react",
       "CI/CD pipeline: GitHub Actions running lint, format, type check, tests, and build on every push/PR",
@@ -523,18 +553,11 @@ const entries: {
       "Fixed SQLite DB: removed broken require('remote'), added proper async/await, and fixed the missing CRUD methods",
       "Preload security: input validation on all exposed IPC methods, and unvalidated registry access removed",
       "Frontend auto-detects desktop vs web mode (IPC vs HTTP)",
-      "Context isolation enforced; external navigation blocked; window.open denied",
+      "Context isolation enforced. External navigation blocked. window.open denied",
       "SHA-256 file hashing on all stored evidence",
     ],
   },
 ];
-
-const toneStyle: Record<Tag["tone"], { bg: string; fg: string }> = {
-  red: { bg: "color-mix(in srgb, var(--warn) 10%, transparent)", fg: "var(--warn)" },
-  amber: { bg: "color-mix(in srgb, var(--ink-3) 12%, transparent)", fg: "var(--ink-2)" },
-  green: { bg: "color-mix(in srgb, var(--success) 10%, transparent)", fg: "var(--success)" },
-  blue: { bg: "var(--azure-soft)", fg: "var(--azure)" },
-};
 
 const FILTERS = ["All", "Feature", "Security", "Performance", "Fixed", "Breaking"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -548,11 +571,11 @@ function ChangelogPage() {
   }, [filter]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-snow">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <main id="main" className="flex-1">
         <PageHero
-          eyebrow={`v${entries[0]?.version.replace(/^v/, "")} · ${entries[0]?.date}`}
+          eyebrow={`Release log · ${entries[0]?.version}`}
           title={
             <>
               Every change,
@@ -561,134 +584,111 @@ function ChangelogPage() {
             </>
           }
           subtitle="Shipped releases for ComplianceGuard: what changed, what hardened, what broke. Read it like a release log, not marketing."
-          ornament="glow"
         />
 
-        {/* Sticky filter rail */}
-        <section className="bg-snow">
-          <div className="container-cg max-w-4xl">
+        <section>
+          <div className="container-cg">
             <div
-              className="sticky top-20 z-20 -mx-2 px-2 py-3 backdrop-blur-md"
-              style={{
-                background: "color-mix(in srgb, var(--snow) 78%, transparent)",
-                borderBottom: "1px solid var(--hairline)",
-              }}
+              className="sticky top-16 z-20 flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-hairline bg-[var(--paper)] py-3"
+              role="group"
+              aria-label="Filter releases by tag"
             >
-              <div
-                className="flex flex-wrap gap-2"
-                role="group"
-                aria-label="Filter changelog by tag"
-              >
-                {FILTERS.map((f) => {
-                  const active = filter === f;
-                  return (
-                    <button
-                      key={f}
-                      type="button"
-                      onClick={() => setFilter(active && f !== "All" ? "All" : f)}
-                      aria-pressed={active}
-                      className="text-[13px] px-3.5 py-1.5 rounded-full transition-colors duration-200"
-                      style={{
-                        background: active ? "var(--ink)" : "var(--fog)",
-                        color: active ? "var(--snow)" : "var(--ink)",
-                      }}
-                    >
-                      {f}
-                    </button>
-                  );
-                })}
-              </div>
+              {FILTERS.map((f) => {
+                const active = filter === f;
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setFilter(active && f !== "All" ? "All" : f)}
+                    aria-pressed={active}
+                    className="text-[13px] transition-colors"
+                    style={{
+                      color: active ? "var(--ink)" : "var(--ink-3)",
+                      fontWeight: active ? 500 : 400,
+                      textDecoration: active ? "underline" : "none",
+                      textUnderlineOffset: "4px",
+                      textDecorationColor: "var(--ink)",
+                    }}
+                  >
+                    {f}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* Timeline */}
-        <section className="bg-snow py-12">
-          <div className="container-cg max-w-4xl">
+        <section>
+          <div className="container-cg pb-24">
+            <div className="log-sheet">
+              <div className="log-head">
+                <span>
+                  <b>RELEASE LOG</b> / {entries.length} ENTRIES
+                </span>
+                <span>
+                  LATEST {entries[0]?.version} · {entries[0]?.date}
+                </span>
+              </div>
             {visible.length === 0 ? (
-              <p className="text-[15px] text-ink-2">No releases match this filter yet.</p>
+              <p className="py-12 text-[15px] text-ink-2">No releases match this filter yet.</p>
             ) : (
-              <ol className="relative space-y-5">
-                {/* Vertical rail */}
-                <div
-                  aria-hidden
-                  className="absolute left-[15px] top-2 bottom-2 w-px hidden md:block"
-                  style={{ background: "linear-gradient(to bottom, var(--hairline), transparent)" }}
-                />
+              <ol>
                 {visible.map((e, i) => (
-                  <li key={e.version} className="relative md:pl-12">
-                    {/* Dot */}
-                    <span
-                      aria-hidden
-                      className="absolute left-[9px] top-7 w-[14px] h-[14px] rounded-full hidden md:block"
-                      style={{
-                        background: i === 0 ? "var(--azure)" : "var(--hairline)",
-                        boxShadow:
-                          i === 0 ? "0 0 0 4px var(--azure-soft)" : "0 0 0 4px var(--snow)",
-                      }}
-                    />
-                    <Reveal>
-                      <article
-                        className={`${i === 0 ? "card-snow" : "card-fog"} p-7 md:p-9`}
-                        style={i === 0 ? { boxShadow: "0 0 0 2px var(--azure)" } : undefined}
-                      >
-                        <div className="flex flex-wrap items-center gap-2 mb-4">
-                          <span className="mono-tag">{e.date}</span>
-                          <span className="text-ink-3/40">·</span>
-                          <span
-                            className="text-[12px] font-semibold px-2 py-0.5 rounded-full"
-                            style={{ background: "var(--ink)", color: "var(--snow)" }}
+                  <li
+                    key={e.version}
+                    className="grid gap-x-10 gap-y-4 border-b border-hairline py-10 md:grid-cols-[10rem_1fr]"
+                  >
+                    <div className="md:sticky md:top-32 md:self-start">
+                      <p className="font-mono text-[13px] font-medium text-ink">{e.version}</p>
+                      <p className="mt-1 text-[12.5px] text-ink-3">{e.date}</p>
+                      <p className="mt-2 font-mono text-[11px] leading-[1.6] text-ink-3">
+                        {e.tags.map((t) => t.label).join(" · ")}
+                      </p>
+                      {i === 0 && (
+                        <p className="mt-3 inline-flex items-center gap-1.5 text-[11.5px] text-azure">
+                          <span className="h-1 w-1 rounded-full bg-azure" aria-hidden />
+                          Latest release
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <h2 className="text-[21px] font-semibold leading-[1.25] tracking-[-0.02em] text-ink">
+                        {e.title}
+                      </h2>
+                      <ul className="mt-4 max-w-[68ch] space-y-2.5">
+                        {e.bullets.map((b) => (
+                          <li
+                            key={b}
+                            className="relative pl-4 text-[14px] leading-[1.7] text-ink-2 before:absolute before:left-0 before:top-[0.72em] before:h-px before:w-2 before:bg-ink-3"
                           >
-                            {e.version}
-                          </span>
-                          {i === 0 && (
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-azure text-white">
-                              Latest
-                            </span>
-                          )}
-                          {e.tags.map((t) => {
-                            const s = toneStyle[t.tone];
-                            return (
-                              <span
-                                key={t.label}
-                                className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
-                                style={{ background: s.bg, color: s.fg }}
-                              >
-                                {t.label}
-                              </span>
-                            );
-                          })}
-                        </div>
-                        <h2 className="display-3">{e.title}</h2>
-                        <ul className="mt-5 space-y-2.5 text-[15px] text-ink-2 leading-[1.7] list-disc pl-5 marker:text-azure">
-                          {e.bullets.map((b) => (
-                            <li key={b}>{b}</li>
-                          ))}
-                        </ul>
-                      </article>
-                    </Reveal>
+                            {b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </li>
                 ))}
               </ol>
             )}
+            </div>
           </div>
         </section>
 
-        {/* Subscribe */}
-        <section className="bg-fog py-20">
-          <Reveal>
-            <div className="container-cg max-w-2xl text-center">
-              <h2 className="display-2">Get release notes as we ship.</h2>
-              <p className="mt-3 text-ink-2">No marketing emails. Release notes only.</p>
-              <div className="mt-6">
-                <WaitlistForm
-                  source="changelog_updates"
-                  buttonLabel="Notify me of releases"
-                  variant="onLight"
-                />
+        <section className="border-t border-hairline bg-[var(--fog)]">
+          <div className="container-cg py-20">
+            <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-20">
+              <div>
+                <h2 className="display-3 max-w-[20ch]">Get release notes as we ship.</h2>
+                <p className="mt-3 text-[14px] text-ink-2">No marketing email. Release notes only.</p>
               </div>
+              <WaitlistForm
+                source="changelog_updates"
+                buttonLabel="Notify me of releases"
+                variant="onLight"
+              />
             </div>
-          </Reveal>
+          </div>
         </section>
       </main>
       <Footer />

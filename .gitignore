@@ -37,3 +37,5 @@ dist-ssr
 !.env.example
 wrangler.jsonc
 wrangler.toml
+# Workspace scratch: build logs, review shots, capture scripts
+.impeccable/

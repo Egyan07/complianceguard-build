@@ -21,14 +21,11 @@ export function MobileStickyCTA() {
     <a
       href={DOWNLOAD_URL}
       onClick={() => trackConversion("download_click", "mobile-sticky")}
-      className="md:hidden fixed inset-x-3 z-50 bg-azure text-snow text-center py-3 font-medium text-[15px] rounded-full"
-      style={{
-        bottom: "calc(12px + env(safe-area-inset-bottom))",
-        letterSpacing: "-0.01em",
-        boxShadow: "0 8px 24px -8px rgba(0,113,227,0.4)",
-      }}
+      className="lg:hidden fixed inset-x-0 z-50 flex items-center justify-between gap-3 bg-ink px-5 py-3.5 text-white"
+      style={{ bottom: 0, paddingBottom: "calc(14px + env(safe-area-inset-bottom))" }}
     >
-      Download &middot; Free, no account required
+      <span className="text-[14px] font-medium">Download for free</span>
+      <span className="font-mono text-[11px] text-white/60">No account</span>
     </a>
   );
 }

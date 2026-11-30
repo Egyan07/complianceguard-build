@@ -38,7 +38,7 @@ export const Route = createFileRoute("/resources/what-is-soc2")({
 const FAQS = [
   {
     q: "Is SOC 2 a certification?",
-    a: "No. SOC 2 is an attestation report, not a certification: an independent CPA firm examines your controls against the Trust Services Criteria and issues an opinion for a defined period. Vendor claims of being 'SOC 2 certified' are technically inaccurate — the correct phrasing is 'SOC 2 compliant' or 'has a SOC 2 report'.",
+    a: "No. SOC 2 is an attestation report, not a certification: an independent CPA firm examines your controls against the Trust Services Criteria and issues an opinion for a defined period. Vendor claims of being 'SOC 2 certified' are technically inaccurate. The correct phrasing is 'SOC 2 compliant' or 'has a SOC 2 report'.",
   },
   {
     q: "What is the difference between SOC 2 Type I and Type II?",
@@ -46,19 +46,19 @@ const FAQS = [
   },
   {
     q: "Which Trust Services Categories do I need?",
-    a: "Security is mandatory in every SOC 2 report. Availability, Processing Integrity, Confidentiality, and Privacy are additive: include each one only where you make explicit commitments to customers about it. Every extra category adds scope, cost, and evidence — scoping tightly is normal and expected for a first audit.",
+    a: "Security is mandatory in every SOC 2 report. Availability, Processing Integrity, Confidentiality, and Privacy are additive: include each one only where you make explicit commitments to customers about it. Every extra category adds scope, cost, and evidence, scoping tightly is normal and expected for a first audit.",
   },
   {
     q: "How long does a SOC 2 audit take?",
-    a: "A Type I engagement typically runs 4 to 8 weeks from readiness to report. A Type II requires an observation window — commonly 3 to 12 months — before fieldwork can begin, so teams that start evidence collection early reach their Type II report much sooner than those who wait for the observation period to start.",
+    a: "A Type I engagement typically runs 4 to 8 weeks from readiness to report. A Type II requires an observation window, commonly 3 to 12 months, before fieldwork can begin, so teams that start evidence collection early reach their Type II report much sooner than those who wait for the observation period to start.",
   },
   {
     q: "How much does SOC 2 cost?",
-    a: "There are three cost lines: the audit fee, the compliance platform, and your team's time. Audit fees for a first SOC 2 commonly run five figures depending on scope and firm; automation platforms like Vanta or Drata add an annual subscription, typically reported in the $10k–$80k range. ComplianceGuard's free tier covers readiness scoring, with flat paid tiers for full evidence packs.",
+    a: "There are three cost lines: the audit fee, the compliance platform, and your team's time. Audit fees for a first SOC 2 commonly run five figures depending on scope and firm. Automation platforms like Vanta or Drata add an annual subscription, typically reported in the $10k–$80k range. ComplianceGuard's free tier covers readiness scoring, with flat paid tiers for full evidence packs.",
   },
   {
     q: "Do auditors accept automatically collected evidence?",
-    a: "Auditors accept machine-collected evidence as long as it is attributable, timestamped, and traceable to the criterion it supports — the same qualities auditors look for in any evidence. What they will not accept are screenshots with no provenance or spreadsheet claims with nothing behind them. ComplianceGuard exports evidence with criterion mapping built in.",
+    a: "Auditors accept machine-collected evidence as long as it is attributable, timestamped, and traceable to the criterion it supports, the same qualities auditors look for in any evidence. What they will not accept are screenshots with no provenance or spreadsheet claims with nothing behind them. ComplianceGuard exports evidence with criterion mapping built in.",
   },
 ];
 
@@ -168,7 +168,7 @@ function WhatIsSoc2Page() {
                   <h3 className="text-[17px] font-semibold text-ink">Type I</h3>
                   <p className="mt-2 text-[15px] text-ink-2 leading-[1.6]">
                     Assesses whether your controls are suitably designed at a single point in time.
-                    Faster to obtain; a common first milestone.
+                    Faster to obtain, and a common first milestone.
                   </p>
                 </div>
                 <div className="card-fog p-6">
@@ -193,7 +193,7 @@ function WhatIsSoc2Page() {
                 SOC 2 audits are conducted against the AICPA Trust Services Criteria, the framework
                 that defines what auditors evaluate. The criteria span areas including logical
                 access controls, encryption, audit logging, incident response, vendor management,
-                and change management. Security is the only mandatory category; the other four are
+                and change management. Security is the only mandatory category. The other four are
                 added based on the commitments you make to customers.
               </p>
               <ul className="space-y-2 text-[16px] text-ink-2">
@@ -236,10 +236,10 @@ function WhatIsSoc2Page() {
               <p>
                 Auditors need documented proof that your controls exist and work, and they work from
                 samples, not summaries. Expect to be asked for things like: the password and MFA
-                policy alongside proof it is enforced; firewall rules and disk-encryption status
-                from actual machines; a user access review with dates and approvals; audit logs
-                showing who accessed what; change-management records tying deployments to reviews;
-                AWS configuration snapshots; and an incident-response procedure with a drill or
+                policy alongside proof it is enforced, firewall rules and disk-encryption status
+                from actual machines, a user access review with dates and approvals, audit logs
+                showing who accessed what, change-management records tying deployments to reviews,
+                AWS configuration snapshots, and an incident-response procedure with a drill or
                 tabletop exercise behind it.
               </p>
               <p>
@@ -336,7 +336,7 @@ function WhatIsSoc2Page() {
               <p>
                 If your clients are in Europe, they may require ISO 27001 certification instead of,
                 or in addition to, SOC 2. If you work with healthcare data, HIPAA compliance is
-                mandatory. ComplianceGuard supports four frameworks from the same evidence
+                mandatory. ComplianceGuard supports five frameworks from the same evidence
                 collection run: alongside its 43 SOC 2 criteria, it scores all 93 ISO/IEC 27001:2022
                 Annex A controls, 47 HIPAA safeguards, and 38 GDPR obligations. One scan, four
                 reports.

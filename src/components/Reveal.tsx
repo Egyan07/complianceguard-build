@@ -1,35 +1,22 @@
-import { motion } from "framer-motion";
-import { DUR, EASE_EXPO, VIEWPORT, groupVariants, itemVariants } from "@/lib/motion";
-
 /**
- * The single scroll-reveal primitive. Below-fold sections only —
- * hero/above-fold content uses CSS entrance animations so it is
- * never hidden in server-rendered HTML.
- * Reduced motion is handled globally by <MotionConfig reducedMotion="user">.
+ * Layout wrappers kept for call-site compatibility.
+ *
+ * The page's one entrance is the hero stamp. Content below the fold is
+ * visible in the server HTML and stays visible: no scroll-triggered opacity,
+ * no identical entrance repeated per section, nothing that can be captured
+ * or printed while invisible.
  */
 export function Reveal({
   children,
-  delay = 0,
   className,
 }: {
   children: React.ReactNode;
   delay?: number;
   className?: string;
 }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT}
-      transition={{ duration: DUR.base, ease: EASE_EXPO, delay }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
-/** Parent that staggers its <RevealItem> children as one orchestrated group. */
 export function RevealGroup({
   children,
   className,
@@ -37,17 +24,7 @@ export function RevealGroup({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT}
-      variants={groupVariants}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 export function RevealItem({
@@ -57,9 +34,5 @@ export function RevealItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <motion.div className={className} variants={itemVariants}>
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }

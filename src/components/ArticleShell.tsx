@@ -53,19 +53,19 @@ export function ArticleShell({
               </nav>
             )}
 
-            <div className="card-fog p-5">
+            <div className="paper-note">
               <p className="text-[15px] font-semibold text-ink">
                 43 SOC 2 criteria, scored on your own machine.
               </p>
               <p className="mt-2 text-[13px] leading-[1.55] text-ink-2">
-                Free tier, no account, nothing leaves your network.
+                Free tier, no account, evidence never leaves your network.
               </p>
               <a
                 href={DOWNLOAD_URL}
                 className="btn-primary mt-4 inline-flex w-full justify-center text-[14px]"
                 onClick={() => trackConversion("download_click", "article-rail")}
               >
-                Download Free
+                Download for free
               </a>
             </div>
           </div>

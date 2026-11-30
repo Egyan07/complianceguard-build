@@ -1,141 +1,104 @@
-import { motion } from "framer-motion";
-import { Shield, KeyRound, FileLock2, Download, ServerCog } from "lucide-react";
-import { DUR, EASE_EXPO, VIEWPORT } from "@/lib/motion";
 import { salesMailto } from "@/lib/site";
 import { trackConversion } from "@/lib/analytics";
 
-const HASHES = ["0x7a3f…b21c", "0x14de…9f08", "0xc9b2…5e7d", "0x4f80…ae33", "0x2bce…c640"];
+/**
+ * Enterprise: the page's second dark band, and its densest piece of evidence.
+ * The hash chain is printed as the log it is, with the link between rows
+ * visible, so the tamper-evidence claim is something to look at rather than
+ * something to believe.
+ */
 
-const PILLARS = [
-  {
-    icon: FileLock2,
-    title: "Tamper-evident audit log",
-    body: "Every evaluation, evidence collection and config change is appended to a SHA-256 hash chain. One altered byte breaks the chain, verifiable end-to-end in one request.",
-  },
-  {
-    icon: KeyRound,
-    title: "RBAC: admin + auditor",
-    body: "Separate read-only auditor accounts. Last-admin lockout guard. First registered user seeded as admin via migration.",
-  },
-  {
-    icon: Download,
-    title: "NDJSON streaming export",
-    body: "Stream every evidence item, evaluation and audit row as newline-delimited JSON, scoped to the authenticated tenant.",
-  },
-  {
-    icon: ServerCog,
-    title: "Hardened, air-gapped deploy",
-    body: "Pre-bundled Docker images. Hardened Nginx (TLS 1.2+, HSTS, no server banner). ENTERPRISE_MODE disables telemetry. Zero outbound calls.",
-  },
+const ROWS: [string, string, string][] = [
+  ["0x0f3a", "0x0f3a…b21c", "genesis"],
+  ["0x14de", "0x14de…9f08", "0x0f3a"],
+  ["0xc9b2", "0xc9b2…5e7d", "0x14de"],
+  ["0x4f80", "0x4f80…ae33", "0xc9b2"],
+  ["0x2bce", "0x2bce…c640", "0x4f80"],
 ];
 
-function HashChain() {
-  return (
-    <div className="glass glass-edge relative overflow-hidden p-6 md:p-8 rounded-[20px]">
-      <div className="flex items-center justify-between mb-5">
-        <span className="text-[11px] font-mono uppercase tracking-wider text-snow/70">
-          audit_log &middot; sha-256 chain
-        </span>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-snow">
-          <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#3fb950" }} />
-          verified
-        </span>
-      </div>
-
-      <div className="space-y-2">
-        {HASHES.map((h, i) => (
-          <motion.div
-            key={h}
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={VIEWPORT}
-            transition={{ duration: DUR.base, ease: EASE_EXPO, delay: i * 0.08 }}
-            className="flex items-center gap-3 rounded-[14px] px-3.5 py-2.5"
-            style={{
-              background: "rgba(255,255,255,0.06)",
-              border: "1px solid rgba(255,255,255,0.08)",
-            }}
-          >
-            <span className="text-[10px] font-mono uppercase text-snow/50">
-              #{(1024 + i).toString(16)}
-            </span>
-            <span className="font-mono text-[12px] text-snow">{h}</span>
-            <div className="ml-auto hidden sm:flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase text-snow/50">prev &rsaquo;</span>
-              <span className="font-mono text-[11px] text-snow/70">
-                {HASHES[i - 1] ?? "genesis"}
-              </span>
-            </div>
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] font-mono text-snow/70">
-          GET /api/v1/enterprise/audit-log/verify
-        </span>
-        <span className="font-mono text-[11px]" style={{ color: "#3fb950" }}>
-          {"{ valid: true }"}
-        </span>
-      </div>
-    </div>
-  );
-}
+const PILLARS: [string, string][] = [
+  [
+    "Tamper-evident audit log",
+    "Every evaluation, collection and config change appends to a SHA-256 chain. One altered byte breaks it, verifiable end to end.",
+  ],
+  [
+    "Admin and auditor roles",
+    "Read-only auditor accounts, a last-admin lockout guard, and the first registered user seeded as admin.",
+  ],
+  [
+    "NDJSON export",
+    "Stream every evidence item, evaluation and audit row as newline-delimited JSON, scoped to the tenant.",
+  ],
+  [
+    "Air-gapped deploy",
+    "Pre-bundled Docker images and hardened Nginx. Enterprise mode disables telemetry and makes no outbound calls.",
+  ],
+];
 
 export function EnterpriseSection() {
   return (
-    <section className="on-dark relative isolate overflow-hidden py-28 md:py-36 finish-indigo">
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255,255,255,0.10), transparent 65%)",
-        }}
-      />
-      <div className="container-cg relative">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 mb-5 text-snow">
-            <Shield size={16} aria-hidden />
-            <span className="text-[14px] font-semibold" style={{ letterSpacing: "-0.006em" }}>
-              Enterprise &middot; Air-gapped
-            </span>
+    <section className="on-dark bg-ink text-white">
+      <div className="container-cg py-24 md:py-32">
+        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <div>
+            <p className="mono-tag">Enterprise &middot; air-gapped</p>
+            <h2 className="display-2 mt-5 max-w-[16ch] text-white">
+              Built for the rooms the internet does not reach.
+            </h2>
+            <p className="mt-6 max-w-[42ch] text-[16px] leading-[1.65] text-white/70">
+              Government, defence and regulated finance teams need evidence that proves itself
+              without phoning home. The bundle ships offline with a cryptographic trail.
+            </p>
+            <a
+              href={salesMailto("ComplianceGuard Enterprise")}
+              className="btn-on-navy mt-8"
+              onClick={() => trackConversion("contact_sales_click", "enterprise-band")}
+            >
+              Contact sales
+            </a>
           </div>
-          <h2 className="display-2 !text-snow">
-            Built for the rooms
-            <br />
-            internet doesn&rsquo;t reach.
-          </h2>
-          <p className="mt-6 body-lg text-snow/85">
-            Government, defence and regulated finance teams need evidence that proves itself without
-            phoning home. Ships fully offline with a cryptographic audit trail.
-          </p>
-          <a
-            href={salesMailto("ComplianceGuard Enterprise")}
-            className="btn-on-navy mt-8"
-            onClick={() => trackConversion("contact_sales_click", "enterprise-band")}
-          >
-            Contact sales <span aria-hidden>&rsaquo;</span>
-          </a>
+
+          <div className="border border-white/20">
+            <div className="flex items-center justify-between gap-4 border-b border-white/20 px-5 py-3">
+              <span className="font-mono text-[11px] text-white/60">
+                Audit log &middot; sha-256 chain
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--azure-bright)]" aria-hidden />
+                verified
+              </span>
+            </div>
+
+            <table className="w-full border-collapse">
+              <tbody>
+                {ROWS.map(([key, hash, prev]) => (
+                  <tr key={key} className="border-b border-white/10 last:border-b-0">
+                    <td className="px-5 py-3 font-mono text-[11px] text-white/45">{key}</td>
+                    <td className="px-2 py-3 font-mono text-[12.5px] tabular-nums text-white">
+                      {hash}
+                    </td>
+                    <td className="hidden px-5 py-3 text-right font-mono text-[10.5px] text-white/40 sm:table-cell">
+                      prev {prev}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/20 px-5 py-3 font-mono text-[11px]">
+              <span className="text-white/50">GET /audit-log/verify</span>
+              <span className="text-[var(--azure-bright)]">{"{ valid: true }"}</span>
+            </div>
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12 items-start">
-          <div className="grid sm:grid-cols-2 gap-4">
-            {PILLARS.map((p) => (
-              <div key={p.title} className="glass glass-edge card-hover p-6 rounded-2xl">
-                <p.icon size={18} className="text-snow" aria-hidden />
-                <h3
-                  className="mt-4 text-[17px] font-semibold text-snow"
-                  style={{ letterSpacing: "-0.006em" }}
-                >
-                  {p.title}
-                </h3>
-                <p className="mt-2 text-[14px] text-snow/80 leading-[1.55]">{p.body}</p>
-              </div>
-            ))}
-          </div>
-
-          <HashChain />
+        <div className="mt-16 grid gap-px border-t border-white/20 sm:grid-cols-2">
+          {PILLARS.map(([title, body]) => (
+            <div key={title} className="border-b border-white/10 py-7 sm:pr-10">
+              <h3 className="text-[15px] font-semibold text-white">{title}</h3>
+              <p className="mt-2 max-w-[46ch] text-[14px] leading-[1.6] text-white/65">{body}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

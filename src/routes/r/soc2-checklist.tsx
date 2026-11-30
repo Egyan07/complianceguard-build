@@ -11,7 +11,7 @@ export const Route = createFileRoute("/r/soc2-checklist")({
     const meta = buildMeta({
       title: "SOC 2 Readiness Checklist (24 Items) | ComplianceGuard",
       description:
-        "A practical SOC 2 readiness checklist covering access control, encryption, audit logging, incident response, vendor management, and change management — 24 items auditors check first.",
+        "A practical SOC 2 readiness checklist covering access control, encryption, audit logging, incident response, vendor management, and change management, 24 items auditors check first.",
       path: "/r/soc2-checklist",
       image: "/og/soc2-checklist.png",
       imageAlt: "24 SOC 2 checklist items, 10 collected from the machine.",

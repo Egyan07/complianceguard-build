@@ -61,7 +61,7 @@ const FAQS = [
   },
   {
     q: "How much does Vanta actually cost?",
-    a: "Vanta does not publish exact pricing. Multiple independent 2026 pricing guides place it roughly between $10,000 and $80,000+ per year depending on plan, company size, and frameworks, billed as an annual platform fee. ComplianceGuard is free for a single machine with no time limit, then a flat $149/month (billed annually) for Pro with all four frameworks, with no per-framework upsell and no annual platform fee on the free tier.",
+    a: "Vanta does not publish exact pricing. Multiple independent 2026 pricing guides place it roughly between $10,000 and $80,000+ per year depending on plan, company size, and frameworks, billed as an annual platform fee. ComplianceGuard is free for a single machine with no time limit, then a flat $149/month (billed annually) for Pro with all five frameworks, with no per-framework upsell and no annual platform fee on the free tier.",
   },
   {
     q: "Will my auditor accept evidence from ComplianceGuard?",
@@ -73,7 +73,7 @@ const FAQS = [
   },
   {
     q: "What about air-gapped or offline environments?",
-    a: "ComplianceGuard runs fully offline: evidence collection, scoring, and PDF export work with no internet connection, licensing verifies offline via Ed25519 public keys, and there is no phone-home or telemetry. This covers government, defense, and regulated-finance deployments where a cloud-first platform's always-on integration model simply does not fit the security boundary.",
+    a: "ComplianceGuard runs fully offline: evidence collection, scoring, and PDF export work with no internet connection, licensing verifies offline via Ed25519 public keys, and licensing never phones home. Telemetry is off in Enterprise. The free desktop build sends one anonymous daily install ping, with no username, hostname, IP or evidence, and CG_TELEMETRY_ENABLED=0 stops it. This covers government, defense, and regulated-finance deployments where a cloud-first platform's always-on integration model simply does not fit the security boundary.",
   },
   {
     q: "How long does setup take?",
@@ -85,12 +85,12 @@ const compareRows: [string, string, string][] = [
   ["Evidence source", "The endpoint itself", "Cloud + SaaS/identity/MDM integrations"],
   [
     "Endpoint controls (password policy, firewall, disk encryption, event logs)",
-    "Native — reads the OS directly",
+    "Native, reads the OS directly",
     "Via MDM/agent integrations, where configured",
   ],
   ["Data residency", "Stays on your machine", "Processed in vendor cloud"],
   ["Works offline / air-gapped", "yes", "no"],
-  ["Free tier", "Yes — 1 machine, no time limit", "No published free tier"],
+  ["Free tier", "Yes, 1 machine, no time limit", "No published free tier"],
   ["Publicly reported annual price", "Free · then $149/mo flat", "~$10,000–$80,000+/yr reported"],
   ["Setup time", "Minutes", "Days to weeks"],
   ["Source code", "BSL 1.1 source-available", "Proprietary"],
@@ -163,7 +163,7 @@ export function VantaAlternativePage() {
 
         <article>
           <ArticleShell toc={TOC}>
-            <p className="mono-tag">Last updated · October 2026</p>
+            <p className="mono-tag">Last updated · November 2026</p>
 
             <p className="mt-6 text-[17px] text-ink-2 leading-[1.65]">
               Vanta is the name most teams encounter first when a customer asks for a SOC 2 report.
@@ -215,7 +215,7 @@ export function VantaAlternativePage() {
                 </table>
               </div>
               <p className="mt-3 text-[13px] text-ink-3">
-                Vanta details based on publicly available information as of 2026; Vanta does not
+                Vanta details based on publicly available information as of 2026. Vanta does not
                 publish exact pricing, so third-party estimates are shown.
               </p>
             </Reveal>
@@ -239,7 +239,7 @@ export function VantaAlternativePage() {
                 checks per OS. ComplianceGuard skips that indirection: one collection pass reads
                 event logs, security settings, services, firewall configuration, user accounts,
                 network state, software inventory, and file permissions directly, on Windows, macOS,
-                and Linux, in about 30 seconds per machine. The same pass feeds all four frameworks,
+                and Linux, in about 30 seconds per machine. The same pass feeds all five frameworks,
                 so ISO 27001 and HIPAA evidence is not a second project.
               </p>
             </Section>
@@ -248,17 +248,17 @@ export function VantaAlternativePage() {
               <p>
                 Vanta's pricing is quote-based. Independent 2026 pricing guides consistently place
                 it between roughly $10,000 and $80,000+ per year depending on plan, headcount, and
-                frameworks — always as an annual platform commitment, with the SOC 2 audit fee paid
+                frameworks, always as an annual platform commitment, with the SOC 2 audit fee paid
                 separately to your CPA firm on top.
               </p>
               <p>
                 ComplianceGuard's free tier runs indefinitely on one machine and already scores all
                 43 SOC 2 criteria, so you can see your real readiness before deciding anything. Pro
-                is a flat $149/month billed annually for all four frameworks, up to 10 machines, and
-                PDF evidence packs — less than a single month at the low end of the cloud-platform
+                is a flat $149/month billed annually for all five frameworks, up to 10 machines, and
+                PDF evidence packs, less than a single month at the low end of the cloud-platform
                 range. Enterprise ($599/month) adds the tamper-evident audit log, RBAC, air-gapped
                 deployment, and unlimited machines. Audit fees are still yours to pay to whichever
-                firm you choose; we don't run an auditor marketplace and take no cut.
+                firm you choose. We don't run an auditor marketplace and take no cut.
               </p>
             </Section>
 
@@ -285,7 +285,7 @@ export function VantaAlternativePage() {
                 committing to an annual contract. You must pass evidence through an air gap, so
                 "works offline" is a hard requirement, not a checkbox. Or you simply believe the
                 code that reads your systems should be readable. ComplianceGuard is source-available
-                under BSL 1.1, with ~1,265 tests and every line of collection and scoring logic
+                under BSL 1.1, with ~1,365 tests and every line of collection and scoring logic
                 auditable.
               </p>
             </Section>
@@ -295,7 +295,7 @@ export function VantaAlternativePage() {
                 There is no migration. ComplianceGuard does not import your Vanta history, need your
                 SaaS credentials, or touch your cloud account unless you explicitly connect AWS.
                 Install it, scan, and you have an independent endpoint readiness score in under two
-                minutes — running alongside your existing platform if you keep one. Evidence is
+                minutes, running alongside your existing platform if you keep one. Evidence is
                 stored in a local database in standard formats and exported as PDF or NDJSON, so
                 there is no lock-in in either direction: your evidence remains yours whether you
                 stay or leave.

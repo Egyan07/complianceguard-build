@@ -1,155 +1,150 @@
-import { useReducedMotion } from "framer-motion";
-import { ShieldCheck, Check, Lock } from "lucide-react";
-import { Magnetic } from "./Magnetic";
-import { TextRotate } from "./TextRotate";
-import Floating, { FloatingElement } from "./ParallaxFloating";
-import { DOWNLOAD_URL } from "@/lib/site";
+import { Link } from "@tanstack/react-router";
+import { DOWNLOAD_URL, VERSION } from "@/lib/site";
 import { trackConversion } from "@/lib/analytics";
+import { EvidenceTape } from "./EvidenceTape";
+import { OPEN_CRITERIA, SOC2_CRITERIA } from "@/lib/soc2";
 
 /**
- * Kinetic landing hero — a rotating value word plus on-brand tiles that drift
- * with the pointer (parallax). Adapted from danielpetho/fancy: lifestyle
- * photos replaced with product tiles in the ink/azure palette, playful words
- * replaced with real positioning. Float layer is desktop-only; mobile shows a
- * clean centred stack. Rotation + parallax pause under reduced motion.
+ * Home hero: the evidence pack.
+ *
+ * A warm paper ground, one object with depth. Five fanned sheets carry the
+ * cover of a real export: the score, the 43 criteria, the seven still open,
+ * a wax seal and the pack fingerprint. Three small cards hold the numbers
+ * around it. The tape runs beneath.
+ *
+ * Motion is one settle, one stamp, three slow drifts. Reduced motion disables
+ * all of it in the base layer.
  */
 
-const ROTATING = ["endpoint.", "laptop.", "servers.", "network.", "own terms."];
+const ROWS: { id: string; value: string; open?: boolean }[] = [
+  { id: "CC5.3", value: "no policy", open: true },
+  { id: "CC6.6", value: "no evidence", open: true },
+  { id: "A1.2 · A1.3", value: "open", open: true },
+  { id: "C1.2 · PI1.5", value: "open", open: true },
+  { id: "CC6.1", value: "4f9c72…a8e1" },
+  { id: "CC6.2", value: "1c07be…32f4" },
+  { id: "CC7.1", value: "8d2e55…90ba" },
+];
 
-function Tile({ children }: { children: React.ReactNode }) {
+function Pack() {
   return (
-    <div
-      className="rounded-2xl bg-snow/90 backdrop-blur px-4 py-3 select-none"
-      style={{ border: "1px solid var(--hairline)", boxShadow: "var(--shadow-float)" }}
-    >
-      {children}
+    <div className="hero-deck" aria-hidden="true">
+      <div className="hero-sheet b5" />
+      <div className="hero-sheet b4" />
+      <div className="hero-sheet b3" />
+      <div className="hero-sheet b2" />
+      <div className="hero-sheet front">
+        <div className="pack-head">
+          <span>
+            <b>EVIDENCE PACK</b> / SOC 2
+          </span>
+          <span>2026-11-27 10:42 UTC</span>
+        </div>
+        <div className="pack-title">Coverage, sealed.</div>
+        <div className="pack-num">
+          <b>36</b>
+          <span>/43 evidenced</span>
+        </div>
+        <div className="pack-sub">HOST WS-014 · v{VERSION} · 2,148 CHECKS</div>
+        <div className="pack-grid">
+          {SOC2_CRITERIA.map((c) => (
+            <i key={c.id} className={OPEN_CRITERIA.has(c.id) ? "open" : undefined} />
+          ))}
+        </div>
+        <div className="pack-rows">
+          {ROWS.map((r) => (
+            <span key={r.id}>
+              <em className={r.open ? "miss" : undefined}>{r.id}</em>
+              <em className={r.open ? "miss" : undefined}>{r.value}</em>
+            </span>
+          ))}
+        </div>
+        <div className="pack-foot">
+          <span>SHA256 9F3A1C…C21D</span>
+          <span>ED25519 SIGNED</span>
+        </div>
+        <div className="pack-seal">
+          <span className="ring" />
+          <b>SEALED</b>
+        </div>
+      </div>
     </div>
   );
 }
 
 export function Hero() {
-  const reduce = useReducedMotion();
-
   return (
-    <section data-hero className="relative isolate overflow-hidden md:overflow-visible bg-snow">
-      <div
-        aria-hidden
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 75% 50% at 50% -10%, rgba(0,113,227,0.07), transparent 70%)",
-        }}
-      />
-      <div aria-hidden className="absolute inset-0 ambient-grid" />
+    <section data-hero className="relative overflow-hidden pt-16">
+      <div className="container-wide">
+        <div className="grid items-center gap-4 pb-8 pt-10 lg:min-h-[calc(100svh-64px-52px)] lg:grid-cols-[0.94fr_1.06fr] lg:gap-3 lg:pb-0 lg:pt-0">
+          <div className="lg:pb-10">
+            <div className="hero-chip">
+              <b>SOC 2</b> CONTINUOUS EVIDENCE · 43 CRITERIA
+            </div>
 
-      {/* Floating product tiles — desktop only */}
-      <Floating sensitivity={-0.4} className="hidden md:block z-0">
-        <FloatingElement depth={0.5} className="top-[20%] left-[5%]">
-          <Tile>
-            <div className="flex items-center gap-3">
-              <span
-                className="text-[30px] font-semibold text-ink leading-none"
-                style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}
+            <h1 className="hero-h1">Your auditor asks for proof. This hands it over.</h1>
+
+            <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.62] text-ink-2">
+              One pass on the machine scores every criterion, collects what it can prove, and seals
+              it into a pack. The seven it cannot prove are named on the cover.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href={DOWNLOAD_URL}
+                onClick={() => trackConversion("download_click", "hero")}
+                className="btn-primary"
               >
-                67<span className="text-[16px] text-ink-3">%</span>
-              </span>
-              <div className="text-left">
-                <p className="text-[12px] font-medium text-ink">SOC 2 readiness</p>
-                <p className="text-[11px] text-ink-3">29 of 43 criteria covered</p>
+                Download for free
+              </a>
+              <Link
+                to="/trust"
+                className="text-[14.5px] text-ink-2 underline decoration-[#c9c2b5] underline-offset-[5px] transition-colors hover:text-ink"
+              >
+                See a sample pack
+              </Link>
+            </div>
+
+            <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px] text-ink-3">
+              <span>Windows, macOS, Linux</span>
+              <span className="h-3.5 w-px bg-[#d5cfc3]" />
+              <span>Runs offline</span>
+              <span className="hidden h-3.5 w-px bg-[#d5cfc3] sm:block" />
+              <span className="hidden sm:block">Evidence never leaves the machine</span>
+            </div>
+          </div>
+
+          <div className="hero-stage">
+            <div className="hero-glow" aria-hidden />
+            <Pack />
+
+            <div className="hero-card c1" aria-hidden="true">
+              <div className="k">CRITERIA EVIDENCED</div>
+              <div className="v">36 of 43</div>
+              <div className="bar">
+                {Array.from({ length: 7 }, (_, i) => (
+                  <i key={i} className={i < 6 ? "on" : undefined} />
+                ))}
               </div>
             </div>
-          </Tile>
-        </FloatingElement>
 
-        <FloatingElement depth={1} className="top-[11%] left-[68%]">
-          <Tile>
-            <span className="inline-flex items-center gap-2 text-[13px] font-medium text-ink">
-              <ShieldCheck size={15} className="text-azure" aria-hidden />
-              SOC 2 · 43 criteria
-            </span>
-          </Tile>
-        </FloatingElement>
+            <div className="hero-card c2" aria-hidden="true">
+              <div className="k">CHAIN</div>
+              <div className="row">
+                <span className="led" />
+                214 blocks verified
+              </div>
+            </div>
 
-        <FloatingElement depth={2.4} className="top-[70%] left-[9%]">
-          <Tile>
-            <span
-              className="inline-flex items-center gap-2 text-[13px] font-medium"
-              style={{ color: "var(--success)" }}
-            >
-              <Check size={14} strokeWidth={3} aria-hidden />
-              Disk encryption
-            </span>
-          </Tile>
-        </FloatingElement>
-
-        <FloatingElement depth={1.6} className="top-[75%] left-[72%]">
-          <Tile>
-            <span className="font-mono text-[12px] text-ink-2">
-              <span className="text-azure">0</span> bytes uploaded
-            </span>
-          </Tile>
-        </FloatingElement>
-
-        <FloatingElement depth={3} className="top-[40%] left-[84%]">
-          <Tile>
-            <span className="inline-flex items-center gap-2 text-[13px] font-medium text-ink">
-              <Lock size={14} className="text-azure" aria-hidden />
-              ISO 27001 · HIPAA
-            </span>
-          </Tile>
-        </FloatingElement>
-
-        <FloatingElement depth={2} className="top-[42%] left-[2%]">
-          <Tile>
-            <span className="font-mono text-[11px] text-ink-2">
-              0x7a3f…b21c <span style={{ color: "var(--success)" }}>✓</span>
-            </span>
-          </Tile>
-        </FloatingElement>
-      </Floating>
-
-      {/* Center column */}
-      <div className="container-cg relative z-10 min-h-[88vh] flex flex-col items-center justify-center text-center py-28">
-        <h1 className="anim-rise anim-d-1 display-1 flex flex-col items-center">
-          <span>Compliance, on your</span>
-          <TextRotate
-            texts={ROTATING}
-            auto={!reduce}
-            mainClassName="justify-center text-azure"
-            staggerFrom="last"
-            staggerDuration={0.02}
-            rotationInterval={2600}
-            splitLevelClassName="overflow-hidden pb-[0.12em]"
-            transition={{ type: "spring", damping: 30, stiffness: 350 }}
-          />
-        </h1>
-
-        <p className="anim-rise anim-d-2 mt-6 body-lg md:text-[20px] text-ink-2 max-w-[620px]">
-          Cloud platforms scan your cloud. ComplianceGuard scans the machines your business runs on,
-          collecting, scoring, and signing SOC&nbsp;2, ISO&nbsp;27001, HIPAA, and GDPR evidence
-          locally. Nothing leaves your network.
-        </p>
-
-        <div className="anim-rise anim-d-3 mt-9 flex flex-col sm:flex-row gap-3 justify-center">
-          <Magnetic>
-            <a
-              href={DOWNLOAD_URL}
-              className="btn-primary btn-sheen"
-              onClick={() => trackConversion("download_click", "hero")}
-            >
-              Download for free
-            </a>
-          </Magnetic>
-          <a href="#how-it-works" className="btn-ghost">
-            See how it works <span aria-hidden>&rsaquo;</span>
-          </a>
+            <div className="hero-card c3" aria-hidden="true">
+              <div className="k">PACK FINGERPRINT</div>
+              <div className="h">9f3a1c4e7b02d18a5c63…c21d</div>
+            </div>
+          </div>
         </div>
-
-        <p className="anim-rise anim-d-4 mt-7 text-[13px] text-ink-3">
-          Windows 10/11 &middot; macOS 12+ &middot; Linux (AppImage/deb) &middot; ~1,265 tests
-          passing &middot; Source-available under BSL 1.1
-        </p>
       </div>
+
+      <EvidenceTape flush />
     </section>
   );
 }

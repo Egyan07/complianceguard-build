@@ -41,7 +41,7 @@ type Faq = { q: string; a: string };
 const CHECKLIST_FAQS: Faq[] = [
   {
     q: "How long does SOC 2 readiness take?",
-    a: "For a small SaaS team starting from nothing: 4–8 weeks to gather evidence and pass a Type I assessment, and 6–12 months for a Type II because the audit includes an observation window during which your controls must operate continuously. Starting evidence collection early is the single biggest lever — teams that begin scanning before they need the report cut their prep time dramatically.",
+    a: "For a small SaaS team starting from nothing: 4–8 weeks to gather evidence and pass a Type I assessment, and 6–12 months for a Type II because the audit includes an observation window during which your controls must operate continuously. Starting evidence collection early is the single biggest lever. Teams that begin scanning before they need the report cut their prep time dramatically.",
   },
   {
     q: "How many of these items can be automated?",
@@ -53,7 +53,7 @@ const CHECKLIST_FAQS: Faq[] = [
   },
   {
     q: "Do I need an auditor to start collecting evidence?",
-    a: "No — and you shouldn't wait for one. Evidence collection is mechanical: read the OS, read your cloud configuration, hash and store the result. Engagement with a licensed CPA firm starts once you have the evidence pack and are ready for the formal assessment. Using ComplianceGuard, the free tier gives you a readiness score in about two minutes, before any auditor is involved.",
+    a: "No, and you shouldn't wait for one. Evidence collection is mechanical: read the OS, read your cloud configuration, hash and store the result. Engagement with a licensed CPA firm starts once you have the evidence pack and are ready for the formal assessment. Using ComplianceGuard, the free tier gives you a readiness score in about two minutes, before any auditor is involved.",
   },
 ];
 
@@ -191,7 +191,7 @@ export function Soc2ChecklistPage() {
         <PageHero
           eyebrow="Resources"
           title="SOC 2 readiness checklist."
-          subtitle="Assess your readiness before engaging an auditor. Check items off as you go; progress saves automatically in this browser."
+          subtitle="Assess your readiness before engaging an auditor. Check items off as you go. Progress saves automatically in this browser."
           ornament="none"
         />
 
@@ -270,7 +270,7 @@ export function Soc2ChecklistPage() {
                   Auditors don't take your word for any of it. They request artefacts: a policy
                   export, a screenshot of a firewall profile, an event log with timestamps, a ticket
                   showing a code review. The most common reason a readiness review stalls isn't a
-                  missing control; it's missing evidence for a control that already exists.
+                  missing control. It's missing evidence for a control that already exists.
                   Collecting that evidence continuously, instead of the week before the audit, is
                   the whole point of automating it.
                 </p>
@@ -391,7 +391,7 @@ export function Soc2ChecklistPage() {
                   controls drift: new machines ship without disk encryption, a service account
                   outlives the project it was created for, log retention quietly lapses. The teams
                   for whom SOC 2 is cheap are the ones who run the same scan every week and treat
-                  any newly-unchecked item as a regression to fix the same day — the evidence pack
+                  any newly-unchecked item as a regression to fix the same day, the evidence pack
                   then assembles itself, and the annual audit becomes a formality rather than a fire
                   drill.
                 </p>
@@ -403,7 +403,7 @@ export function Soc2ChecklistPage() {
           <Reveal>
             <section className="mt-16">
               <h2 className="text-[24px] font-semibold text-ink">
-                Readiness checklist — common questions
+                Readiness checklist, common questions
               </h2>
               <div className="mt-6 space-y-6">
                 {CHECKLIST_FAQS.map((f) => (

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Github } from "lucide-react";
 import { LogoMark } from "./Logo";
+import { NewsletterForm } from "./NewsletterForm";
 import { DOWNLOAD_URL, GITHUB_URL, VERSION, salesMailto } from "@/lib/site";
 import { trackConversion, type ConversionEvent } from "@/lib/analytics";
 
@@ -33,17 +34,17 @@ const resourceLinks = [
   { label: "Releases", href: `${GITHUB_URL}/releases` },
 ] as const;
 
-const groupLabel = "text-[13px] font-semibold text-ink mb-3";
-const linkClass =
-  "text-[13px] text-ink-2 hover:text-ink hover:underline transition-colors block py-1";
+const linkClass = "block py-1.5 text-[13px] text-ink-2 transition-colors hover:text-ink";
+
+const NEWSLETTER_ENABLED = import.meta.env.VITE_NEWSLETTER_ENABLED === "1";
 
 type FooterLink = { label: string; to?: string; href?: string; track?: ConversionEvent };
 
 function FooterColumn({ label, links }: { label: string; links: readonly FooterLink[] }) {
   return (
     <nav aria-label={label}>
-      <p className={groupLabel}>{label}</p>
-      <ul>
+      <p className="text-[12px] font-semibold text-ink">{label}</p>
+      <ul className="mt-3">
         {links.map((l) => {
           const track = l.track;
           return (
@@ -74,31 +75,34 @@ function FooterColumn({ label, links }: { label: string; links: readonly FooterL
 
 export function Footer() {
   return (
-    <footer className="bg-fog border-t border-hairline py-12">
-      <div className="container-cg">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-8">
+    <footer className="border-t border-hairline bg-[var(--fog)]">
+      <div className="container-cg py-14 md:py-16">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-12">
           <div className="col-span-2 md:col-span-5">
-            <Link
-              to="/"
-              className="inline-flex items-center gap-2.5"
-              aria-label="ComplianceGuard home"
-            >
-              <LogoMark size={22} />
-              <span className="text-[14px] font-semibold text-ink">ComplianceGuard</span>
+            <Link to="/" className="inline-flex items-center gap-2.5" aria-label="ComplianceGuard home">
+              <LogoMark size={24} />
+              <span className="text-[15px] font-semibold text-ink" style={{ letterSpacing: "-0.02em" }}>
+                ComplianceGuard
+              </span>
             </Link>
-            <p className="mt-3 text-[13px] text-ink-2 max-w-[320px] leading-[1.6]">
-              Endpoint-level evidence for SOC 2, ISO 27001 and HIPAA. Runs on your machine. Stays
-              under your control.
+            <p className="mt-4 max-w-[34ch] text-[13px] leading-[1.55] text-ink-2">
+              Endpoint evidence for SOC 2, ISO 27001, HIPAA, GDPR and NIST CSF 2.0. Collected on the
+              machine, kept under your control.
             </p>
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="ComplianceGuard on GitHub"
-              className="inline-flex mt-4 p-1 -ml-1 text-ink-2 hover:text-ink transition-colors"
+              className="mt-5 inline-flex text-ink-3 transition-colors hover:text-ink"
             >
-              <Github size={18} />
+              <Github size={17} />
             </a>
+            {NEWSLETTER_ENABLED && (
+              <div className="mt-6">
+                <NewsletterForm />
+              </div>
+            )}
           </div>
 
           <div className="md:col-span-2">
@@ -112,18 +116,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-5 border-t border-hairline flex flex-col md:flex-row gap-3 md:gap-6 items-start md:items-center justify-between">
-          <p className="text-[13px] text-ink-2">
-            &copy; 2026 ComplianceGuard &middot; Source available under BSL 1.1
-          </p>
-          <a
-            href={`${GITHUB_URL}/releases`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[13px] text-ink-2 hover:text-ink transition-colors"
-          >
-            v{VERSION}
-          </a>
+        <div className="mt-12 flex flex-col gap-2 border-t border-hairline pt-6 text-[12px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; 2026 ComplianceGuard. Source available under BSL 1.1.</p>
+          <p className="font-mono">v{VERSION}</p>
         </div>
       </div>
     </footer>

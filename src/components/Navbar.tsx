@@ -15,20 +15,19 @@ const links = [
 
 const resourceLinks = [
   { to: "/resources/what-is-soc2", label: "What is SOC 2?" },
-  { to: "/resources/soc2-checklist", label: "SOC 2 Checklist" },
-  { to: "/resources/vanta-alternative", label: "Vanta Alternative" },
+  { to: "/resources/soc2-checklist", label: "SOC 2 checklist" },
+  { to: "/resources/vanta-alternative", label: "Vanta alternative" },
 ] as const;
+
+const navItem =
+  "px-1 py-2 text-[14px] font-medium text-ink-2 transition-colors hover:text-ink";
 
 function NavLink({ to, label }: { to: string; label: string }) {
   return (
     <Link
       to={to}
-      className="px-1 py-2 text-[14px] text-ink-2 hover:text-ink transition-colors"
-      activeProps={{
-        className: "px-1 py-2 text-[14px] text-ink font-medium",
-        "aria-current": "page",
-      }}
-      style={{ letterSpacing: "-0.006em" }}
+      className={navItem}
+      activeProps={{ className: "px-1 py-2 text-[14px] font-medium text-ink", "aria-current": "page" }}
     >
       {label}
     </Link>
@@ -42,7 +41,7 @@ export function Navbar() {
   const resourcesRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -66,7 +65,6 @@ export function Navbar() {
     };
   }, [resourcesOpen]);
 
-  // Lock body scroll while the mobile menu is open.
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -76,26 +74,24 @@ export function Navbar() {
 
   return (
     <header
-      className="fixed top-0 inset-x-0 z-50 transition-[background-color,border-color] duration-300"
+      className="fixed inset-x-0 top-0 z-50 bg-[var(--paper)]"
       style={{
-        backgroundColor: "rgba(255,255,255,0.78)",
-        backdropFilter: "blur(20px) saturate(180%)",
-        WebkitBackdropFilter: "blur(20px) saturate(180%)",
-        borderBottom: scrolled ? "1px solid var(--hairline)" : "1px solid transparent",
+        borderBottom: `1px solid ${scrolled ? "var(--hairline)" : "transparent"}`,
+        transition: "border-color 200ms ease",
       }}
     >
-      <div className="container-cg flex h-14 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2.5 group" aria-label="ComplianceGuard home">
+      <div className="container-cg flex h-16 items-center justify-between gap-6">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="ComplianceGuard home">
           <LogoMark size={26} />
           <span
-            className="text-[15px] font-semibold text-ink transition-opacity group-hover:opacity-80"
-            style={{ letterSpacing: "-0.012em" }}
+            className="text-[15px] font-semibold text-ink"
+            style={{ letterSpacing: "-0.02em" }}
           >
             ComplianceGuard
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6" aria-label="Main">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main">
           {links.map((l) => (
             <NavLink key={l.label} to={l.to} label={l.label} />
           ))}
@@ -110,28 +106,31 @@ export function Navbar() {
               aria-expanded={resourcesOpen}
               aria-haspopup="menu"
               onClick={() => setResourcesOpen((v) => !v)}
-              className="inline-flex items-center gap-1 px-1 py-2 text-[14px] text-ink-2 hover:text-ink transition-colors"
-              style={{ letterSpacing: "-0.006em" }}
+              className={`${navItem} inline-flex items-center gap-1`}
             >
               Resources
               <ChevronDown
-                size={12}
+                size={13}
                 className="transition-transform duration-200"
                 style={{ transform: resourcesOpen ? "rotate(180deg)" : undefined }}
               />
             </button>
             {resourcesOpen && (
-              <div className="absolute right-0 top-full pt-2 min-w-[210px]">
+              <div className="absolute right-0 top-full pt-3 min-w-[228px]">
                 <div
-                  className="bg-snow rounded-[14px] p-2 border border-hairline"
-                  style={{ boxShadow: "var(--shadow-card)" }}
+                  className="bg-[var(--paper)] p-1.5"
+                  style={{
+                    border: "1px solid var(--hairline)",
+                    borderRadius: 12,
+                    boxShadow: "0 12px 32px rgba(10,10,11,0.10)",
+                  }}
                 >
                   {resourceLinks.map((r) => (
                     <Link
                       key={r.to}
                       to={r.to}
                       onClick={() => setResourcesOpen(false)}
-                      className="block px-3 py-2 text-[14px] text-ink hover:bg-fog rounded-[10px] transition-colors"
+                      className="block px-3 py-2 text-[14px] text-ink-2 rounded-lg transition-colors hover:bg-[var(--fog)] hover:text-ink"
                     >
                       {r.label}
                     </Link>
@@ -142,27 +141,27 @@ export function Navbar() {
           </div>
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-5">
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-1 py-2 text-[14px] text-ink-2 hover:text-ink transition-colors"
+            className={navItem}
           >
             GitHub
           </a>
           <a
             href={DOWNLOAD_URL}
             onClick={() => trackConversion("download_click", "navbar")}
-            className="bg-azure text-snow text-[14px] font-medium px-4 py-1.5 rounded-full hover:bg-[var(--azure-hover)] transition-colors"
-            style={{ letterSpacing: "-0.006em" }}
+            className="btn-primary"
+            style={{ padding: "10px 18px", fontSize: 14 }}
           >
             Download
           </a>
         </div>
 
         <button
-          className="md:hidden p-2 -mr-2 text-ink"
+          className="lg:hidden -mr-2 p-2 text-ink"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -172,30 +171,31 @@ export function Navbar() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-hairline bg-snow max-h-[calc(100dvh-56px)] overflow-y-auto">
-          <nav className="container-cg py-4 flex flex-col gap-1" aria-label="Mobile">
+        <div className="lg:hidden h-[calc(100dvh-64px)] overflow-y-auto bg-[var(--paper)] border-t border-hairline">
+          <nav className="container-cg py-6 flex flex-col" aria-label="Mobile">
             {links.map((l) => (
               <Link
                 key={l.label}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="text-[17px] text-ink py-2.5"
+                className="border-b border-hairline py-4 text-[26px] font-semibold text-ink"
+                style={{ letterSpacing: "-0.03em" }}
                 activeProps={{
-                  className: "text-[17px] text-ink font-semibold py-2.5",
+                  className: "border-b border-hairline py-4 text-[26px] font-semibold text-azure",
                   "aria-current": "page",
                 }}
               >
                 {l.label}
               </Link>
             ))}
-            <div className="pt-3 mt-2 border-t border-hairline">
-              <p className="mono-tag mb-2">Resources</p>
+            <div className="pt-6 pb-2">
+              <p className="mono-tag mb-3">Resources</p>
               {resourceLinks.map((r) => (
                 <Link
                   key={r.to}
                   to={r.to}
                   onClick={() => setOpen(false)}
-                  className="block py-2 text-[15px] text-ink"
+                  className="block py-2.5 text-[16px] text-ink-2"
                 >
                   {r.label}
                 </Link>
@@ -203,10 +203,10 @@ export function Navbar() {
             </div>
             <a
               href={DOWNLOAD_URL}
-              className="btn-primary mt-3 mb-2"
+              className="btn-primary mt-6 w-full"
               onClick={() => trackConversion("download_click", "navbar-mobile")}
             >
-              Download
+              Download for free
             </a>
           </nav>
         </div>

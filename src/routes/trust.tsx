@@ -1,26 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  FileCode2,
-  GitBranch,
-  HeartHandshake,
-  KeyRound,
-  Lock,
-  Mail,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 import { ChainDemo } from "@/components/ChainDemo";
-import {
-  buildMeta,
-  CONTACT_EMAIL,
-  DOWNLOAD_URL,
-  GITHUB_URL,
-  VERSION,
-  salesMailto,
-} from "@/lib/site";
+import { buildMeta, CONTACT_EMAIL, DOWNLOAD_URL, GITHUB_URL, VERSION, salesMailto } from "@/lib/site";
 import { trackConversion } from "@/lib/analytics";
 
 export const Route = createFileRoute("/trust")({
@@ -34,78 +18,63 @@ export const Route = createFileRoute("/trust")({
   component: TrustPage,
 });
 
-const neverSee = [
-  {
-    icon: Lock,
-    title: "Your evidence",
-    body: "Password policies, firewall rules, and event logs, all collected and stored in a local database on your machine. Zero bytes are uploaded unless you explicitly turn on Cloud Sync.",
-  },
-  {
-    icon: KeyRound,
-    title: "Your credentials",
-    body: "AWS keys are encrypted at rest with Fernet keys derived via domain-separated HKDF-SHA256, and read only during evidence collection. We never see them.",
-  },
-  {
-    icon: FileCode2,
-    title: "Your reports",
-    body: "PDF readiness reports are generated locally and rendered on your machine. Nothing to intercept, because nothing is transmitted.",
-  },
+const NEVER: [string, string][] = [
+  [
+    "Your evidence",
+    "Password policies, firewall rules and event logs are collected into a local database on your machine. Nothing is uploaded unless you turn on Cloud Sync.",
+  ],
+  [
+    "Your credentials",
+    "AWS keys are encrypted at rest with Fernet keys derived through domain-separated HKDF-SHA256, and read only during collection.",
+  ],
+  [
+    "Your reports",
+    "PDF readiness reports are generated locally and rendered on your machine. Nothing to intercept, because nothing is transmitted.",
+  ],
 ];
 
-const openCore = [
-  {
-    icon: FileCode2,
-    title: "Source available (BSL 1.1)",
-    body: "Every evidence collector, scoring rule, and report template is public on GitHub. Read the code that reads your system.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Tested on every commit",
-    body: "Roughly 1,265 tests across backend, frontend, Electron, and Playwright run green in CI before anything ships.",
-  },
-  {
-    icon: GitBranch,
-    title: "Built from the tagged source",
-    body: "Every installer is compiled by CI from a tagged release. What's on GitHub is what runs on your machine.",
-  },
+const OPEN_CORE: [string, string][] = [
+  [
+    "Source available under BSL 1.1",
+    "Every collector, scoring rule and report template is public. You can read the code that reads your system.",
+  ],
+  [
+    "Tested on every commit",
+    "Roughly 1,365 tests across backend, frontend, Electron and Playwright run green in CI before anything ships.",
+  ],
+  [
+    "Built from the tagged source",
+    "Every installer is compiled by CI from a tagged release. What is on GitHub is what runs on your machine.",
+  ],
 ];
 
-const frameworks = [
-  {
-    name: "SOC 2",
-    stat: "43",
-    unit: "criteria",
-    meta: "33 CC · A1.1–A1.3 · C1.1–C1.2 · PI1.1–PI1.5",
-    note: "The real 2017 Trust Services Criteria, scored by evidence coverage with per-criterion assessment modes. Not a legal or audit determination of compliance.",
-  },
-  {
-    name: "ISO/IEC 27001:2022",
-    stat: "93",
-    unit: "controls",
-    meta: "Annex A · A.5 ×37 · A.6 ×8 · A.7 ×14 · A.8 ×34",
-    note: "The complete 2022 Annex A. The withdrawn 2013 definition is archived so historical evaluations render unchanged.",
-  },
-  {
-    name: "HIPAA Security Rule",
-    stat: "47",
-    unit: "safeguards",
-    meta: "Admin · Physical · Technical",
-    note: "Administrative, physical, and technical safeguards mapped to the HIPAA Security Rule across all five 45 CFR Part 164 sections.",
-  },
-  {
-    name: "GDPR",
-    stat: "38",
-    unit: "obligations",
-    meta: "EU 2016/679",
-    note: "Obligations classified by what endpoint evidence can actually establish. Organizational duties are never scored as done because a scan ran.",
-  },
+const FRAMEWORKS: [string, string, string, string][] = [
+  ["SOC 2", "43", "criteria", "The 2017 Trust Services Criteria, scored by evidence coverage with per-criterion assessment modes."],
+  ["ISO/IEC 27001:2022", "93", "controls", "The complete Annex A. The withdrawn 2013 definition is archived so historical evaluations render unchanged."],
+  ["HIPAA Security Rule", "47", "safeguards", "Administrative, physical and technical safeguards across all five 45 CFR Part 164 sections."],
+  ["GDPR", "38", "obligations", "Obligations classified by what endpoint evidence can establish. Organizational duties are never scored as done because a scan ran."],
+  ["NIST CSF 2.0", "98", "of 106", "98 subcategories, with Recover's eight still to come. Identify and Protect are named control by control."],
+];
+
+const HONESTY: [string, string][] = [
+  [
+    "Flat pricing, no per-seat math",
+    "One rate per deployment: Pro at $149 a month and Enterprise at $599, billed annually and self-hosted, or managed hosting. No surprises at renewal.",
+  ],
+  [
+    "The free tier is the product",
+    "Full collection, all 43 SOC 2 criteria and an overall coverage score on one machine. It exists so you can judge the output before paying.",
+  ],
+  [
+    "No data to monetise",
+    "We do not see your evidence, and we never will. There is no database of customer evidence to sell.",
+  ],
 ];
 
 function TrustPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-snow">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-
       <main id="main">
         <PageHero
           eyebrow="Trust center"
@@ -116,320 +85,176 @@ function TrustPage() {
               Verify us.
             </>
           }
-          subtitle="We're a small, independent tool asking to sit inside your network. So here's everything you'd want to check before saying yes: the source, the data flow, the tamper-evidence, and the pricing."
-          ornament="glow"
+          subtitle="We are a small, independent tool asking to sit inside your network. So here is everything to check before saying yes: the source, the data flow, the tamper evidence and the pricing."
         />
 
-        {/* ═══ The tamper-evident audit log demo ═══ */}
-        <section className="bg-fog py-24 md:py-28">
-          <div className="container-cg max-w-4xl">
-            <Reveal>
-              <p className="mono-tag mb-4" style={{ color: "var(--azure)" }}>
-                Enterprise · tamper-evident audit log
-              </p>
-              <h2 className="display-2">
-                Break the chain.
-                <br />
-                Watch it get caught.
-              </h2>
-              <p className="mt-5 body-lg text-ink-2 max-w-2xl">
-                Every Enterprise deployment appends to a hash-chained audit log. Each entry is keyed
-                with HMAC-SHA256 over all seven fields and linked to the entry before it, so a
-                single edit anywhere breaks the chain, and the verify endpoint will say so. Try it
-                below: append events, then edit one.
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.08} className="mt-10">
-              <div className="finish-slate on-dark relative overflow-hidden rounded-[20px] p-6 md:p-10">
-                <div className="relative">
-                  <ChainDemo />
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ═══ What we never see ═══ */}
-        <section className="bg-snow py-24" aria-labelledby="never-see-heading">
-          <div className="container-cg">
-            <Reveal>
-              <p className="mono-tag mb-4" style={{ color: "var(--azure)" }}>
-                Data sovereignty
-              </p>
-              <h2 id="never-see-heading" className="display-2">
-                Nothing we can leak.
-              </h2>
-              <p className="mt-5 body-lg text-ink-2 max-w-2xl">
-                There is no ComplianceGuard database full of customer evidence, because there is
-                nothing to put in it.
-              </p>
-            </Reveal>
-
-            <RevealGroup className="mt-12 grid md:grid-cols-3 gap-5">
-              {neverSee.map((c) => (
-                <RevealItem key={c.title}>
-                  <article className="card-snow card-hover p-7 h-full">
-                    <div className="w-11 h-11 rounded-2xl bg-azure text-white flex items-center justify-center mb-5">
-                      <c.icon size={20} strokeWidth={1.8} />
-                    </div>
-                    <h3 className="text-[19px] font-semibold text-ink tracking-[-0.015em] leading-[1.3]">
-                      {c.title}
-                    </h3>
-                    <p className="mt-2 text-[14.5px] text-ink-2 leading-[1.65]">{c.body}</p>
-                  </article>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-
-            <Reveal delay={0.1} className="mt-10">
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-fog px-6 py-5">
-                <p className="text-[15px] text-ink-2">
-                  Deep dive: transport, encryption keys, rate limits, and the air-gapped deployment
-                  bundle.
+        <section>
+          <div className="container-cg pb-24 md:pb-32">
+            <div className="grid min-w-0 gap-10 border-t border-hairline pt-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <div>
+                <h2 className="display-2 max-w-[16ch]">Break the chain. Watch it get caught.</h2>
+                <p className="mt-5 max-w-[40ch] text-[15px] leading-[1.65] text-ink-2">
+                  Enterprise appends every evaluation, collection and configuration change to a
+                  hash-chained log. Each entry is keyed with HMAC-SHA256 over all seven fields and
+                  linked to the entry before it. Edit one field and the chain breaks. Try it.
                 </p>
-                <Link to="/security" className="btn-ghost shrink-0">
-                  Read the security architecture →
-                </Link>
               </div>
-            </Reveal>
-          </div>
-        </section>
 
-        {/* ═══ Open core ═══ */}
-        <section className="bg-fog py-24" aria-labelledby="open-core-heading">
-          <div className="container-cg">
-            <Reveal>
-              <p className="mono-tag mb-4" style={{ color: "var(--azure)" }}>
-                Open core
-              </p>
-              <h2 id="open-core-heading" className="display-2">
-                Read the code that reads your system.
-              </h2>
-            </Reveal>
-
-            <RevealGroup className="mt-12 grid md:grid-cols-3 gap-5">
-              {openCore.map((c) => (
-                <RevealItem key={c.title}>
-                  <article className="card-snow card-hover p-7 h-full">
-                    <div className="w-11 h-11 rounded-2xl bg-azure text-white flex items-center justify-center mb-5">
-                      <c.icon size={20} strokeWidth={1.8} />
-                    </div>
-                    <h3 className="text-[19px] font-semibold text-ink tracking-[-0.015em] leading-[1.3]">
-                      {c.title}
-                    </h3>
-                    <p className="mt-2 text-[14.5px] text-ink-2 leading-[1.65]">{c.body}</p>
-                  </article>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-
-            <Reveal delay={0.1} className="mt-10">
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-snow border border-hairline px-6 py-5">
-                <p className="text-[15px] text-ink-2">
-                  Current release{" "}
-                  <span className="font-mono text-[13.5px] font-medium text-ink">v{VERSION}</span>:
-                  every release ships Windows, macOS, and Linux installers built from source.
-                </p>
-                <div className="flex flex-wrap gap-2 shrink-0">
-                  <a
-                    href={GITHUB_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-ghost"
-                  >
-                    Browse the source
-                  </a>
-                  <Link to="/changelog" className="btn-ghost">
-                    Release notes
-                  </Link>
-                </div>
+              <div className="ledger min-w-0">
+                <ChainDemo />
               </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ═══ Framework coverage ═══ */}
-        <section className="bg-snow py-24" aria-labelledby="frameworks-heading">
-          <div className="container-cg">
-            <Reveal>
-              <p className="mono-tag mb-4" style={{ color: "var(--azure)" }}>
-                Coverage, precisely stated
-              </p>
-              <h2 id="frameworks-heading" className="display-2">
-                The exact numbers. Not marketing.
-              </h2>
-            </Reveal>
-
-            <RevealGroup className="mt-12 grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-              {frameworks.map((f) => (
-                <RevealItem key={f.name}>
-                  <article className="card-fog card-hover p-7 h-full flex flex-col">
-                    <p className="mono-tag">{f.name}</p>
-                    <p className="mt-4 flex items-baseline gap-2">
-                      <span
-                        className="text-[40px] font-semibold text-ink leading-none"
-                        style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}
-                      >
-                        {f.stat}
-                      </span>
-                      <span className="text-[15px] text-ink-2">{f.unit}</span>
-                    </p>
-                    <p className="mt-1 font-mono text-[12px] text-ink-3">{f.meta}</p>
-                    <p className="mt-4 text-[14.5px] text-ink-2 leading-[1.65]">{f.note}</p>
-                  </article>
-                </RevealItem>
-              ))}
-            </RevealGroup>
-          </div>
-        </section>
-
-        {/* ═══ How we make money ═══ */}
-        <section className="bg-fog py-24" aria-labelledby="honesty-heading">
-          <div className="container-cg max-w-[760px]">
-            <Reveal>
-              <p className="mono-tag mb-4" style={{ color: "var(--azure)" }}>
-                Honest by default
-              </p>
-              <h2 id="honesty-heading" className="display-2">
-                How we make money: we sell the app.
-              </h2>
-            </Reveal>
-            <div className="mt-8 space-y-6">
-              <Reveal>
-                <div className="card-snow p-7">
-                  <ul className="space-y-4 text-[15.5px] text-ink-2 leading-[1.7]">
-                    <li className="flex gap-3">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-azure shrink-0" />
-                      <span>
-                        <strong className="text-ink font-semibold">
-                          Flat pricing, no per-seat math.
-                        </strong>{" "}
-                        One rate per deployment: Pro $149/mo and Enterprise $599/mo (billed
-                        annually, self-hosted), or managed hosting. No surprises at renewal.
-                      </span>
-                    </li>
-                    <li className="flex gap-3">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-azure shrink-0" />
-                      <span>
-                        <strong className="text-ink font-semibold">
-                          The free tier is a real product.
-                        </strong>{" "}
-                        Full evidence collection, all 43 SOC 2 criteria with an overall coverage
-                        score, on one machine. It exists so you can judge the output before paying
-                        anything.
-                      </span>
-                    </li>
-                    <li className="flex gap-3">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-azure shrink-0" />
-                      <span>
-                        <strong className="text-ink font-semibold">No data monetization.</strong>{" "}
-                        There is no data to monetize. We don&rsquo;t see your evidence, and we never
-                        will.
-                      </span>
-                    </li>
-                  </ul>
-                  <div className="mt-6 pt-5 border-t border-hairline flex flex-wrap items-center gap-3">
-                    <Link to="/pricing" className="btn-ghost">
-                      See full pricing →
-                    </Link>
-                    <span className="text-[13px] text-ink-3">
-                      Every price is published. Nothing is behind &ldquo;talk to sales.&rdquo;
-                    </span>
-                  </div>
-                </div>
-              </Reveal>
             </div>
           </div>
         </section>
 
-        {/* ═══ People, not a ticket queue ═══ */}
-        <section className="bg-snow py-24" aria-labelledby="people-heading">
-          <div className="container-cg max-w-[760px]">
-            <Reveal>
-              <p className="mono-tag mb-4" style={{ color: "var(--azure)" }}>
-                Direct line
-              </p>
-              <h2 id="people-heading" className="display-2">
-                A human, in under a day.
-              </h2>
-              <p className="mt-4 body-lg text-ink-2">
-                You&rsquo;re evaluating a tool that touches your audit trail. You deserve a direct
-                line, not a ticket queue.
-              </p>
-            </Reveal>
-            <div className="mt-8 space-y-5">
-              <Reveal>
-                <a
-                  href={salesMailto("Question before evaluating ComplianceGuard")}
-                  className="card-snow card-hover flex items-center gap-4 p-6"
-                  onClick={() => trackConversion("contact_sales_click", "trust-ask")}
+        <section className="bg-[var(--fog)]">
+          <div className="container-cg py-24 md:py-32">
+            <h2 className="display-2 max-w-[16ch]">Nothing we can leak.</h2>
+            <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.65] text-ink-2">
+              There is no ComplianceGuard database full of customer evidence, because there is
+              nothing to put in it.
+            </p>
+
+            <div className="mt-12 grid gap-10 border-t border-ink pt-8 md:grid-cols-3 md:gap-0">
+              {NEVER.map(([title, body], i) => (
+                <div
+                  key={title}
+                  className={`md:pr-8 ${i > 0 ? "md:border-l md:border-l-[var(--hairline)] md:pl-8" : ""}`}
                 >
-                  <span className="w-11 h-11 rounded-2xl bg-azure text-white flex items-center justify-center shrink-0">
-                    <Mail size={20} strokeWidth={1.8} />
-                  </span>
-                  <span>
-                    <span className="block text-[17px] font-semibold text-ink">
-                      Ask us anything, first
-                    </span>
-                    <span className="block mt-0.5 text-[14px] text-ink-2">
-                      {CONTACT_EMAIL} &middot; answers from a person who wrote the code
-                    </span>
-                  </span>
-                </a>
-              </Reveal>
-              <Reveal>
-                <div className="card-snow p-6">
-                  <div className="flex items-center gap-4">
-                    <span className="w-11 h-11 rounded-2xl bg-fog text-ink flex items-center justify-center shrink-0">
-                      <HeartHandshake size={20} strokeWidth={1.8} />
-                    </span>
-                    <div>
-                      <p className="text-[17px] font-semibold text-ink">Responsible disclosure</p>
-                      <p className="mt-0.5 text-[14px] text-ink-2">
-                        Found a flaw? We respond within 72 hours and credit valid reports.{" "}
-                        <Link to="/security" className="text-link hover:underline">
-                          See the policy →
-                        </Link>
-                      </p>
-                    </div>
-                  </div>
+                  <p className="font-mono text-[11px] text-ink-3">
+                    {String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-2 text-[17px] font-semibold tracking-[-0.02em] text-ink">
+                    {title}
+                  </h3>
+                  <p className="mt-2 max-w-[38ch] text-[14px] leading-[1.65] text-ink-2">{body}</p>
                 </div>
-              </Reveal>
+              ))}
+            </div>
+
+            <Link to="/security" className="ref-link mt-10 text-[15px]">
+              Transport, keys, rate limits and the air-gapped bundle
+              <ArrowRight size={15} aria-hidden />
+            </Link>
+          </div>
+        </section>
+
+        <section>
+          <div className="container-cg py-24 md:py-32">
+            <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+              <div>
+                <h2 className="display-2 max-w-[14ch]">Read the code that reads your system.</h2>
+                <p className="mt-5 max-w-[36ch] text-[14.5px] leading-[1.65] text-ink-2">
+                  Current release v{VERSION}. Every installer is built from source and published
+                  with its checksum.
+                </p>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ref-link mt-5 text-[15px]"
+                >
+                  Browse the repository
+                  <ArrowRight size={15} aria-hidden />
+                </a>
+              </div>
+
+              <div className="border-t border-ink">
+                {OPEN_CORE.map(([title, body]) => (
+                  <div key={title} className="border-b border-hairline py-6">
+                    <h3 className="text-[16px] font-semibold text-ink">{title}</h3>
+                    <p className="mt-2 max-w-[54ch] text-[14.5px] leading-[1.65] text-ink-2">
+                      {body}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* ═══ Closing CTA ═══ */}
-        <section className="bg-fog py-24">
-          <Reveal>
-            <div className="container-cg max-w-2xl text-center">
-              <h2 className="display-2">Verify it yourself.</h2>
-              <p className="mt-3 text-ink-2">
-                Download, run a readiness scan, and judge the output with your own eyes before you
-                pay a cent.
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+        <section className="bg-[var(--fog)]">
+          <div className="container-cg py-24 md:py-32">
+            <h2 className="display-2 max-w-[18ch]">The exact numbers, not marketing.</h2>
+            <div className="mt-12 border-t border-ink">
+              {FRAMEWORKS.map(([code, count, unit, body]) => (
+                <div
+                  key={code}
+                  className="grid items-baseline gap-x-8 gap-y-2 border-b border-hairline py-6 md:grid-cols-[15rem_1fr_9rem]"
+                >
+                  <p className="text-[18px] font-semibold tracking-[-0.02em] text-ink">{code}</p>
+                  <p className="max-w-[56ch] text-[14px] leading-[1.65] text-ink-2">{body}</p>
+                  <div className="md:text-right">
+                    <span className="tnum text-[32px] font-semibold leading-none tracking-[-0.03em] text-ink">
+                      {count}
+                    </span>
+                    <span className="ml-2 font-mono text-[11px] text-ink-3">{unit}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 max-w-[62ch] text-[12.5px] leading-[1.6] text-ink-3">
+              A coverage figure is a count of evidence collected, not a legal or audit determination
+              of compliance.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <div className="container-cg py-24 md:py-32">
+            <h2 className="display-2 max-w-[20ch]">How we make money: we sell the app.</h2>
+            <div className="mt-12 border-t border-ink">
+              {HONESTY.map(([title, body], i) => (
+                <div
+                  key={title}
+                  className="grid gap-x-8 gap-y-2 border-b border-hairline py-6 md:grid-cols-[3rem_18rem_1fr]"
+                >
+                  <span className="font-mono text-[11px] text-ink-3">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-[16px] font-semibold text-ink">{title}</h3>
+                  <p className="max-w-[56ch] text-[14.5px] leading-[1.65] text-ink-2">{body}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-[13px] text-ink-3">
+              Every price is published. Nothing is behind talk to sales.
+            </p>
+          </div>
+        </section>
+
+        <section className="border-t border-hairline bg-[var(--fog)]">
+          <div className="container-cg py-20 md:py-24">
+            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+              <div>
+                <h2 className="display-3 max-w-[24ch]">
+                  A human answers, usually within a day.
+                </h2>
+                <p className="mt-3 max-w-[52ch] text-[14.5px] leading-[1.6] text-ink-2">
+                  You are evaluating a tool that touches your audit trail. Ask the person who wrote
+                  it. {CONTACT_EMAIL}
+                </p>
+              </div>
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <a
                   href={DOWNLOAD_URL}
-                  className="btn-primary btn-sheen"
+                  className="btn-primary"
                   onClick={() => trackConversion("download_click", "trust-cta")}
                 >
-                  Download Free
+                  Download for free
                 </a>
                 <a
                   href={salesMailto("ComplianceGuard pre-sales question")}
-                  className="btn-dark"
+                  className="btn-outline"
                   onClick={() => trackConversion("contact_sales_click", "trust-cta")}
                 >
-                  Talk to a human
+                  Ask a question
                 </a>
               </div>
             </div>
-          </Reveal>
+          </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );

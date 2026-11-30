@@ -7,15 +7,15 @@ export const FAQS = [
   },
   {
     q: "Will auditors accept the evidence pack?",
-    a: "Every evidence pack is mapped criterion-by-criterion to the AICPA Trust Services Criteria, the exact framework SOC 2 auditors work from. The PDF export is organized the way auditors expect, so there's no reformatting and no back-and-forth. A formal SOC 2 report still requires a licensed CPA firm; ComplianceGuard gets you to that engagement prepared.",
+    a: "Every evidence pack is mapped criterion-by-criterion to the AICPA Trust Services Criteria, the exact framework SOC 2 auditors work from. The PDF export is organized the way auditors expect, so there's no reformatting and no back-and-forth. A formal SOC 2 report still requires a licensed CPA firm. ComplianceGuard gets you to that engagement prepared.",
   },
   {
     q: "How is this different from Vanta or Drata?",
-    a: "They collect through their cloud integrations; ComplianceGuard collects on the machines themselves. Password policies, firewall rules, disk encryption, and event logs. That evidence lives on the endpoint, not in AWS. Many teams run both: a cloud platform for SaaS integrations, ComplianceGuard for the endpoint evidence those platforms structurally can't see.",
+    a: "They collect through their cloud integrations. ComplianceGuard collects on the machines themselves. Password policies, firewall rules, disk encryption, and event logs. That evidence lives on the endpoint, not in AWS. Many teams run both: a cloud platform for SaaS integrations, ComplianceGuard for the endpoint evidence those platforms structurally can't see.",
   },
   {
     q: "Why should I trust it with my compliance?",
-    a: "Don't trust claims; read the code. ComplianceGuard is source-available under BSL 1.1, so every line that touches your machine is auditable. Licensing uses offline Ed25519 public-key verification, credentials are encrypted with HKDF-derived Fernet keys, and ~1,265 tests run on every commit. Most importantly, the architecture means we never receive your evidence. It stays on your disk, under your control.",
+    a: "Don't trust claims. Read the code. ComplianceGuard is source-available under BSL 1.1, so every line that touches your machine is auditable. Licensing uses offline Ed25519 public-key verification, credentials are encrypted with HKDF-derived Fernet keys, and ~1,365 tests run on every commit. Most importantly, the architecture means we never receive your evidence. It stays on your disk, under your control.",
   },
   {
     q: "Can't I just collect evidence manually in a spreadsheet?",
@@ -23,7 +23,7 @@ export const FAQS = [
   },
   {
     q: "What happens to my data?",
-    a: "It stays on your machine. ComplianceGuard reads from your OS and your AWS account, writes to a local SQLite database, and exports a PDF when you ask. There is no upload step and no telemetry. Evidence only moves if you explicitly enable the optional multi-machine dashboard sync.",
+    a: "It stays on your machine. ComplianceGuard reads from your OS and your AWS account, writes to a local SQLite database, and exports a PDF when you ask. There is no upload step. The desktop build sends one anonymous install ping a day by default, carrying a random install id, the app version and the OS family. Setting CG_TELEMETRY_ENABLED=0 or running an Enterprise licence stops it. Evidence only moves if you explicitly enable the optional multi-machine dashboard sync.",
   },
   {
     q: "How are my AWS credentials protected?",
@@ -31,6 +31,6 @@ export const FAQS = [
   },
   {
     q: "What does ComplianceGuard intentionally leave out?",
-    a: "No auditor marketplace. Use whichever firm you want. No 40-app integration catalog, either; the focus is evidence, not workflow chrome. And no lock-in: evidence is stored locally in standard formats, so you can export it and switch tools at any time.",
+    a: "No auditor marketplace. Use whichever firm you want. No 40-app integration catalog either. The focus is evidence, not workflow chrome. And no lock-in: evidence is stored locally in standard formats, so you can export it and switch tools at any time.",
   },
 ];

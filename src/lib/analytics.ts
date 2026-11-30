@@ -1,9 +1,10 @@
 /**
  * Stage-5 conversion tracking (content calendar, week 1).
  *
- * Two goals, decided 2026-10-15:
+ * Goals, decided 2026-10-15 (newsletter added 2026-10-19):
  *   - download_click        primary conversion (free-tier download)
  *   - contact_sales_click   high-intent (sales mailto CTAs)
+ *   - newsletter_signup     email capture (footer form)
  * Every event carries a `location` prop naming the exact placement
  * (hero, navbar, footer, pricing-pro, …) so CTA performance compares.
  *
@@ -15,7 +16,7 @@
  * the tracker is absent (dev/local builds without VITE_UMAMI_WEBSITE_ID).
  */
 
-export type ConversionEvent = "download_click" | "contact_sales_click";
+export type ConversionEvent = "download_click" | "contact_sales_click" | "newsletter_signup";
 
 declare global {
   interface Window {

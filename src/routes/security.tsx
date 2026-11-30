@@ -1,194 +1,153 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Lock, ShieldCheck, KeyRound, FileCode2, Bug, RefreshCw, Mail } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
-import { buildMeta, salesMailto, CONTACT_EMAIL, GITHUB_URL } from "@/lib/site";
+import { buildMeta, salesMailto, CONTACT_EMAIL, GITHUB_URL, VERSION } from "@/lib/site";
 
 export const Route = createFileRoute("/security")({
   head: () =>
     buildMeta({
       title: "Security | ComplianceGuard",
       description:
-        "How ComplianceGuard protects data: zero-knowledge design, encrypted AWS credentials, offline license checks, a hash-chained audit log, and open core.",
+        "How ComplianceGuard protects data: zero-knowledge design, encrypted AWS credentials, offline licence checks, a hash-chained audit log, and open core.",
       path: "/security",
     }),
   component: SecurityPage,
 });
 
-const pillars = [
-  {
-    icon: ShieldCheck,
-    title: "Zero-knowledge by architecture",
-    body: "Evidence, AWS credentials, and reports live in a local SQLite database on your machine. Nothing ships to a ComplianceGuard server unless you turn on Cloud Sync.",
-  },
-  {
-    icon: KeyRound,
-    title: "HKDF-SHA256 credential encryption",
-    body: "AWS keys are encrypted at rest with Fernet keys derived via domain-separated HKDF-SHA256. The legacy SHA-256 derivation is kept read-only for migrations.",
-  },
-  {
-    icon: Lock,
-    title: "Offline public-key license verification",
-    body: "Pro licenses are signed with Ed25519. Only the public key ships in the binary. Validation is offline, with no phone-home required.",
-  },
-  {
-    icon: FileCode2,
-    title: "SHA-256 hash-chained audit log",
-    body: "The Enterprise tier writes a tamper-evident audit log. Every entry chains to the previous SHA-256 hash. /api/v1/enterprise/audit-log/verify walks the chain from genesis.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Hardened transport & rate limits",
-    body: "TLS 1.2+, HSTS, strict CSP, Permissions-Policy. Login 5/min, register 3/min, forgot-password 3/min, all multi-worker safe via shared backend.",
-  },
-  {
-    icon: Bug,
-    title: "BSL 1.1 open core",
-    body: "Read the code that reads your system. ~1,265 tests across backend, frontend, Electron, and Playwright run green on every commit.",
-  },
+const PILLARS: [string, string][] = [
+  [
+    "Zero knowledge by architecture",
+    "Evidence, AWS credentials and reports live in a local SQLite database on your machine. Nothing ships to a server we run unless you turn on Cloud Sync.",
+  ],
+  [
+    "HKDF-SHA256 credential encryption",
+    "AWS keys are encrypted at rest with Fernet keys derived through domain-separated HKDF-SHA256. The legacy SHA-256 derivation is kept read-only for migrations.",
+  ],
+  [
+    "Offline public-key licensing",
+    "Pro licences are signed with Ed25519 and only the public key ships in the binary. Validation is offline, with no phone-home.",
+  ],
+  [
+    "SHA-256 hash-chained audit log",
+    "Enterprise writes a tamper-evident audit log. Every entry chains to the previous hash, and /api/v1/enterprise/audit-log/verify walks the chain from genesis.",
+  ],
+  [
+    "Transport and rate limits",
+    "TLS 1.2 or higher, HSTS, a strict CSP and Permissions-Policy. Sign-in is limited to 5 attempts a minute, password and verification endpoints to 3.",
+  ],
+  [
+    "Open core under BSL 1.1",
+    "The code that reads your system is public. Roughly 1,365 tests across backend, frontend, Electron and Playwright run green on every commit.",
+  ],
 ];
-
-function LockMark() {
-  const badges = [
-    { icon: Lock, label: "AES-256 at rest" },
-    { icon: ShieldCheck, label: "Zero-knowledge" },
-    { icon: KeyRound, label: "Ed25519 signed" },
-  ];
-
-  return (
-    <div className="mx-auto relative max-w-[480px]" aria-hidden>
-      <div
-        className="absolute inset-0 rounded-full blur-2xl opacity-60"
-        style={{ background: "radial-gradient(circle, var(--accent-glow), transparent 70%)" }}
-      />
-      <div className="relative flex flex-wrap items-center justify-center gap-3">
-        {badges.map((b) => (
-          <div
-            key={b.label}
-            className="flex items-center gap-2 rounded-full bg-white border border-line px-4 py-2 shadow-sm"
-          >
-            <span className="w-7 h-7 rounded-full bg-azure text-white flex items-center justify-center shrink-0">
-              <b.icon size={14} strokeWidth={2} />
-            </span>
-            <span className="text-[13px] font-medium text-ink whitespace-nowrap">{b.label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 function SecurityPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-snow">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-
       <main id="main">
         <PageHero
           eyebrow="Security"
           title="Security, by architecture."
-          subtitle="Zero-knowledge by design. Your evidence stays on your machine unless you explicitly choose otherwise."
-          ornament="glow"
+          subtitle="Zero knowledge by design. Your evidence stays on your machine unless you explicitly choose otherwise."
         >
-          <LockMark />
+          <p className="font-mono text-[12px] text-ink-3">
+            AES-256 at rest &middot; Ed25519 licensing &middot; TLS 1.2+ &middot; telemetry off in
+            Enterprise
+          </p>
         </PageHero>
 
-        {/* Security properties */}
-        <section className="bg-snow pb-24" aria-labelledby="properties-heading">
-          <div className="container-cg">
-            <h2 id="properties-heading" className="sr-only">
-              Security properties
-            </h2>
-            <RevealGroup className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {pillars.map((p) => (
-                <RevealItem key={p.title} className="card-snow card-hover p-7 h-full">
-                  <article>
-                    <div className="w-11 h-11 rounded-2xl bg-azure text-white flex items-center justify-center mb-5">
-                      <p.icon size={20} strokeWidth={1.8} />
+        <section>
+          <div className="container-cg pb-24 md:pb-32">
+            <div className="dossier">
+              <div className="dossier-head">
+                <span>
+                  <b>SECURITY DOSSIER</b> / v{VERSION}
+                </span>
+                <span>LAST REVIEWED NOVEMBER 2026</span>
+              </div>
+
+              <div className="grid gap-x-14 md:grid-cols-2">
+                {PILLARS.map(([title, body], i) => (
+                  <div key={title} className="border-b border-hairline py-6 md:pr-4">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-[10.5px] text-ink-3">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <h2 className="text-[16.5px] font-semibold tracking-[-0.015em] text-ink">
+                        {title}
+                      </h2>
                     </div>
-                    <h3 className="text-[19px] font-semibold text-ink tracking-[-0.015em] leading-[1.3]">
-                      {p.title}
-                    </h3>
-                    <p className="mt-2 text-[14.5px] text-ink-2 leading-[1.65]">{p.body}</p>
-                  </article>
-                </RevealItem>
-              ))}
-            </RevealGroup>
+                    <p className="mt-2 max-w-[46ch] pl-6 text-[14px] leading-[1.65] text-ink-2">
+                      {body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="dossier-foot">
+                The desktop build sends one anonymous install ping a day. It carries a random
+                install id, the app version and the OS family, and no username, hostname, IP
+                address, file path or evidence. Enterprise sends nothing. CG_TELEMETRY_ENABLED=0
+                turns it off for good.
+              </p>
+            </div>
           </div>
         </section>
 
-        {/* Disclosure & support */}
-        <section className="bg-fog py-24" aria-labelledby="disclosure-heading">
-          <div className="container-cg max-w-[760px]">
-            <Reveal>
-              <p className="mono-tag mb-4">Last updated April 2026</p>
-              <h2 id="disclosure-heading" className="display-2">
-                Disclosure &amp; support.
-              </h2>
-            </Reveal>
-            <div className="mt-8 space-y-10">
-              <Reveal>
-                <Block title="Responsible disclosure">
-                  <p>
-                    If you discover a security vulnerability in ComplianceGuard, please disclose it
-                    responsibly by emailing{" "}
+        <section className="bg-[var(--fog)]">
+          <div className="container-cg py-24 md:py-32">
+            <div className="grid gap-12 lg:grid-cols-[22rem_1fr] lg:gap-20">
+              <div>
+                <h2 className="display-2">Disclosure and support.</h2>
+                <p className="mt-4 text-[12.5px] text-ink-3">Last updated November 2026</p>
+              </div>
+
+              <div className="border-t border-ink">
+                <div className="border-b border-hairline py-6">
+                  <h3 className="text-[17px] font-semibold text-ink">Responsible disclosure</h3>
+                  <p className="mt-2 max-w-[62ch] text-[14.5px] leading-[1.7] text-ink-2">
+                    If you find a vulnerability, email{" "}
                     <a
                       href={salesMailto("ComplianceGuard security disclosure")}
-                      className="text-link hover:underline"
+                      className="text-link"
                     >
                       {CONTACT_EMAIL}
                     </a>{" "}
-                    with the subject &quot;Security disclosure&quot;. We respond within 72 hours and
-                    credit researchers who report valid vulnerabilities.
+                    with the subject Security disclosure. We respond within 72 hours and credit
+                    researchers who report valid issues.
                   </p>
-                </Block>
-              </Reveal>
-              <Reveal>
-                <Block title="Supported versions">
-                  <p>
-                    Only the latest release of ComplianceGuard receives security updates. Always run
-                    the latest version at{" "}
-                    <a href={`${GITHUB_URL}/releases`} className="text-link hover:underline">
-                      github.com/Egyan07/ComplianceGuard/releases
+                </div>
+
+                <div className="border-b border-hairline py-6">
+                  <h3 className="text-[17px] font-semibold text-ink">Supported versions</h3>
+                  <p className="mt-2 max-w-[62ch] text-[14.5px] leading-[1.7] text-ink-2">
+                    Only the latest release receives security updates. Run the current build from{" "}
+                    <a href={`${GITHUB_URL}/releases`} className="text-link">
+                      the releases page
                     </a>
                     .
                   </p>
-                </Block>
-              </Reveal>
-              <Reveal>
-                <Block title="Contact">
-                  <p className="inline-flex items-center gap-2">
-                    <Mail size={16} className="text-azure" />
+                </div>
+
+                <div className="border-b border-hairline py-6">
+                  <h3 className="text-[17px] font-semibold text-ink">Contact</h3>
+                  <p className="mt-2 text-[14.5px] text-ink-2">
                     <a
                       href={salesMailto("ComplianceGuard security disclosure")}
-                      className="text-link hover:underline"
+                      className="text-link"
                     >
                       {CONTACT_EMAIL}
                     </a>
                   </p>
-                </Block>
-              </Reveal>
+                </div>
+              </div>
             </div>
           </div>
         </section>
       </main>
-
       <Footer />
-    </div>
-  );
-}
-
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <h3 className="text-[22px] font-semibold text-ink tracking-[-0.02em] leading-[1.2]">
-        {title}
-      </h3>
-      <div className="mt-3 text-[17px] text-ink-2 leading-[1.65] max-w-[680px] space-y-3">
-        {children}
-      </div>
     </div>
   );
 }

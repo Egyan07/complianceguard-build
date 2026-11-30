@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import { buildMeta, CONTACT_EMAIL } from "@/lib/site";
 
 export const Route = createFileRoute("/privacy")({
@@ -18,18 +17,16 @@ export const Route = createFileRoute("/privacy")({
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <Reveal>
-      <section className="mt-14">
-        <h2 className="text-[24px] font-semibold text-ink">{title}</h2>
-        <div className="mt-4 space-y-4 text-[17px] text-ink-2 leading-[1.65]">{children}</div>
-      </section>
-    </Reveal>
+    <section className="mt-12 border-t border-hairline pt-8">
+      <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
+      <div className="mt-4 space-y-4 text-[16px] leading-[1.7] text-ink-2">{children}</div>
+    </section>
   );
 }
 
 function PrivacyPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-snow">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <main id="main" className="flex-1">
         <PageHero
@@ -40,8 +37,8 @@ function PrivacyPage() {
         />
 
         <div className="container-cg pb-24">
-          <div className="mx-auto max-w-[680px]">
-            <p className="mono-tag">Last updated · October 2026</p>
+          <div className="max-w-[680px]">
+            <p className="mono-tag">Last updated · November 2026</p>
 
             <Section title="What we collect">
               <p>
@@ -59,8 +56,14 @@ function PrivacyPage() {
             <Section title="What we don't collect">
               <p>
                 We do not collect your compliance evidence, your AWS credentials, your endpoint scan
-                results, your audit reports, telemetry or usage data from the desktop application,
-                or any personally identifiable information beyond what you voluntarily provide.
+                results, your audit reports, or any personally identifiable information beyond what
+                you voluntarily provide.
+              </p>
+              <p>
+                The desktop application sends one anonymous install ping a day by default. It carries
+                a random install id generated on the machine, the app version and the operating system
+                family. It carries no username, hostname, IP address, file path or evidence. Set
+                CG_TELEMETRY_ENABLED=0, or run an Enterprise licence, and it stops permanently.
               </p>
             </Section>
 
@@ -68,7 +71,7 @@ function PrivacyPage() {
               <p>
                 The ComplianceGuard website uses no tracking cookies. It loads one open-source
                 analytics script (Umami) that counts aggregate pageviews and button clicks without
-                cookies or personal data; no other analytics scripts run. We use localStorage and
+                cookies or personal data. No other analytics scripts run. We use localStorage and
                 sessionStorage for interface preferences only, for example, dismissed banners and
                 saved checklist progress. This data never leaves your browser.
               </p>
@@ -86,8 +89,8 @@ function PrivacyPage() {
                   supabase.com/privacy
                 </a>
                 . The website also uses Umami, an open-source cookieless analytics service, to count
-                aggregate pageviews and button clicks — no cookies, no personal data, no cross-site
-                tracking. No other third-party data processors are used.
+                aggregate pageviews and button clicks, with no cookies, no personal data and no
+                cross-site tracking. No other third-party data processors are used.
               </p>
             </Section>
 

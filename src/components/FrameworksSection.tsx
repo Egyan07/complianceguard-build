@@ -1,123 +1,92 @@
-import { motion } from "framer-motion";
-import { Reveal } from "./Reveal";
-import { Tilt } from "./Tilt";
-import { DUR, EASE_EXPO, VIEWPORT } from "@/lib/motion";
+/**
+ * Framework coverage as an index: one row each, the count set large and
+ * tabular so the columns line up and can be compared by eye. The NIST row
+ * prints what it does not cover, because the gap is the credible part.
+ */
 
-const frameworks = [
+const FRAMEWORKS: {
+  code: string;
+  title: string;
+  body: string;
+  count: string;
+  unit: string;
+  gap?: string;
+}[] = [
   {
-    finish: "finish-azure",
-    short: "SOC 2",
-    title: "The real 2017 criteria.",
-    body: "43 criteria from the 2017 Trust Services Criteria (33 Common Criteria plus Availability, Confidentiality, and Processing Integrity supplements), scored by evidence coverage. The standard for enterprise SaaS deals.",
-    count: 43,
+    code: "SOC 2",
+    title: "2017 Trust Services Criteria",
+    body: "The 33 Common Criteria plus Availability, Confidentiality and Processing Integrity.",
+    count: "43",
     unit: "criteria",
   },
   {
-    finish: "finish-indigo",
-    short: "ISO 27001",
-    title: "Annex A, 2022 edition.",
-    body: "All 93 controls of the ISO/IEC 27001:2022 Annex A across Organizational, People, Physical, and Technological categories. Required for European enterprise contracts.",
-    count: 93,
+    code: "ISO 27001",
+    title: "Annex A, 2022",
+    body: "Organizational, People, Physical and Technological controls, complete.",
+    count: "93",
     unit: "controls",
   },
   {
-    finish: "finish-slate",
-    short: "HIPAA",
-    title: "Security Rule, in one pass.",
-    body: "47 safeguards across all five 45 CFR Part 164 sections, required and addressable. Built for health-tech.",
-    count: 47,
+    code: "HIPAA",
+    title: "Security Rule, 45 CFR Part 164",
+    body: "Required and addressable safeguards across all five sections.",
+    count: "47",
     unit: "safeguards",
   },
   {
-    finish: "finish-slate",
-    short: "GDPR",
-    title: "Readiness, stated honestly.",
-    body: "38 obligations from EU 2016/679 classified by what endpoint evidence can actually establish, so organizational duties are never scored as done because a scan ran.",
-    count: 38,
+    code: "GDPR",
+    title: "EU 2016/679",
+    body: "Obligations classified by what endpoint evidence can establish, never by assumption.",
+    count: "38",
     unit: "obligations",
+  },
+  {
+    code: "NIST CSF 2.0",
+    title: "Govern through Recover",
+    body: "Recovery functions that no endpoint scan can evidence alone are left out, and said so.",
+    count: "98",
+    unit: "of 106 subcategories",
+    gap: "8 not covered",
   },
 ];
 
-/**
- * Dot-grid visual: one dot per scored control, filling in on scroll —
- * an echo of the product's control heatmap.
- */
-function ControlDots({ count }: { count: number }) {
-  return (
-    <div aria-hidden className="grid gap-[7px]" style={{ gridTemplateColumns: "repeat(10, 8px)" }}>
-      {Array.from({ length: count }, (_, i) => (
-        <motion.span
-          key={i}
-          className="w-2 h-2 rounded-full"
-          style={{ background: "rgba(255,255,255,0.9)" }}
-          initial={{ opacity: 0.18, scale: 0.6 }}
-          whileInView={{ opacity: 0.9, scale: 1 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.4, ease: EASE_EXPO, delay: 0.3 + i * 0.012 }}
-        />
-      ))}
-    </div>
-  );
-}
-
 export function FrameworksSection() {
   return (
-    <section className="bg-fog py-24 md:py-32">
-      <div className="container-cg">
-        <Reveal className="text-center max-w-2xl mx-auto mb-16">
-          <p className="eyebrow mb-4">Frameworks</p>
-          <h2 className="display-2">
-            Four frameworks.
-            <br />
-            One evidence engine.
-          </h2>
-          <p className="mt-6 body-lg text-ink-2">
-            The same OS-level evidence collection powers SOC&nbsp;2, ISO&nbsp;27001, HIPAA, and
-            GDPR, mapped directly to the controls auditors actually check.
+    <section className="border-t border-hairline">
+      <div className="container-cg pb-24 pt-20 md:pb-32 md:pt-24">
+        <div className="max-w-[46ch]">
+          <h2 className="display-2 max-w-[16ch]">Five frameworks. One engine.</h2>
+          <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.6] text-ink-2">
+            The same collection covers every register here, mapped to the controls an auditor opens.
           </p>
-        </Reveal>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {frameworks.map((f, i) => (
-            <Tilt key={f.short} max={6} radius={28} className="h-full">
-              <motion.div
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT}
-                transition={{ duration: DUR.slow, ease: EASE_EXPO, delay: i * 0.1 }}
-                className={`relative overflow-hidden ${f.finish} flex flex-col rounded-[20px] p-9 h-full`}
-                style={{ minHeight: 480 }}
-              >
-                <div className="text-snow">
-                  <p className="text-[13px] font-medium uppercase tracking-wider text-snow/80">
-                    {f.short}
+        <div className="mt-12 border-t border-ink">
+          {FRAMEWORKS.map((f) => (
+            <div
+              key={f.code}
+              className="grid items-baseline gap-x-8 gap-y-2 border-b border-hairline py-7 md:grid-cols-[13rem_1fr_11rem]"
+            >
+              <div>
+                <p className="text-[20px] font-semibold tracking-[-0.02em] text-ink">{f.code}</p>
+                <p className="mt-1 text-[12.5px] text-ink-3">{f.title}</p>
+              </div>
+
+              <p className="max-w-[52ch] text-[14.5px] leading-[1.6] text-ink-2">{f.body}</p>
+
+              <div className="md:text-right">
+                <p className="tnum text-[44px] font-semibold leading-none tracking-[-0.04em] text-ink">
+                  {f.count}
+                </p>
+                <p className="mt-1.5 font-mono text-[11px] text-ink-3">{f.unit}</p>
+                {f.gap && (
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-[11.5px] text-ink-2">
+                    <span className="h-1 w-1 rounded-full bg-azure" aria-hidden />
+                    {f.gap}
                   </p>
-                  <h3
-                    className="mt-4 font-semibold text-snow"
-                    style={{ fontSize: 32, lineHeight: 1.1, letterSpacing: "-0.018em" }}
-                  >
-                    {f.title}
-                  </h3>
-                  <p className="mt-4 text-[15px] text-snow/85 leading-[1.6]">{f.body}</p>
-                </div>
-
-                <div className="mt-8">
-                  <ControlDots count={f.count} />
-                </div>
-
-                <div className="mt-auto pt-8 flex items-end justify-between text-snow">
-                  <span
-                    className="text-[64px] font-semibold leading-none"
-                    style={{ letterSpacing: "-0.022em", fontVariantNumeric: "tabular-nums" }}
-                  >
-                    {f.count}
-                  </span>
-                  <span className="text-[13px] uppercase tracking-wider text-snow/70 pb-2">
-                    {f.unit}
-                  </span>
-                </div>
-              </motion.div>
-            </Tilt>
+                )}
+              </div>
+            </div>
           ))}
         </div>
       </div>

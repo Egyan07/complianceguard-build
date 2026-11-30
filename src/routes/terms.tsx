@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import { buildMeta, CONTACT_EMAIL, DOWNLOAD_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/terms")({
@@ -18,18 +17,16 @@ export const Route = createFileRoute("/terms")({
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <Reveal>
-      <section className="mt-14">
-        <h2 className="text-[24px] font-semibold text-ink">{title}</h2>
-        <div className="mt-4 space-y-4 text-[17px] text-ink-2 leading-[1.65]">{children}</div>
-      </section>
-    </Reveal>
+    <section className="mt-12 border-t border-hairline pt-8">
+      <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">{title}</h2>
+      <div className="mt-4 space-y-4 text-[16px] leading-[1.7] text-ink-2">{children}</div>
+    </section>
   );
 }
 
 function TermsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-snow">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <main id="main" className="flex-1">
         <PageHero
@@ -40,8 +37,8 @@ function TermsPage() {
         />
 
         <div className="container-cg pb-24">
-          <div className="mx-auto max-w-[680px]">
-            <p className="mono-tag">Last updated · September 2026</p>
+          <div className="max-w-[680px]">
+            <p className="mono-tag">Last updated · November 2026</p>
 
             <Section title="What these terms cover">
               <p>
@@ -78,8 +75,9 @@ function TermsPage() {
 
             <Section title="Licence keys and paid tiers">
               <p>
-                ComplianceGuard is free for a single machine with a core set of SOC 2 controls. Pro
-                and Enterprise features require a paid licence key, purchased through us or an
+                ComplianceGuard is free for a single machine, with all 43 SOC 2 criteria scored as
+                one overall coverage figure. Per-control detail, PDF reports and the multi-machine
+                dashboard require Pro, and Enterprise features require an Enterprise licence key, purchased through us or an
                 authorised reseller. Licence keys are verified offline using Ed25519 signatures, so
                 activation never requires sending data to our servers.
               </p>
@@ -107,7 +105,7 @@ function TermsPage() {
                 You agree not to misuse the software or website: you will not attempt to defeat
                 licence enforcement, interfere with the operation of our services, or use
                 ComplianceGuard to violate any law or regulation. The evidence ComplianceGuard
-                collects is intended to support compliance efforts; it does not by itself make you
+                collects is intended to support compliance efforts. It does not by itself make you
                 compliant with SOC 2, ISO 27001, HIPAA, GDPR, or any other framework, and a formal
                 attestation still requires a licensed auditor.
               </p>

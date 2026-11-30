@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PageHero } from "@/components/PageHero";
-import { Reveal, RevealGroup, RevealItem } from "@/components/Reveal";
 import { buildMeta, DOWNLOAD_URL, TIERS, salesMailto } from "@/lib/site";
 import { trackConversion } from "@/lib/analytics";
 
@@ -19,42 +18,44 @@ export const Route = createFileRoute("/pricing")({
   component: PricingPage,
 });
 
-const faqs = [
+const FAQS = [
   {
     q: "Is ComplianceGuard a cloud SaaS tool?",
-    a: "No. ComplianceGuard is a desktop application that runs entirely on your machine. Your evidence data, AWS credentials, and compliance reports are stored in a local database. Endpoint evidence stays on your machine until you explicitly choose to sync it.",
+    a: "No. It is a desktop application that runs on your machine. Evidence, AWS credentials and reports are stored in a local database, and endpoint evidence stays there until you explicitly sync it.",
   },
   {
-    q: "What's the difference between self-hosted and managed?",
-    a: "Self-hosted: you deploy the dashboard on your own infrastructure, your data stays entirely under your control, and the price is lower because you manage the server. It is the right fit for regulated industries, government contractors, legal firms, and air-gapped environments. Managed: we host the dashboard for you with zero setup, and we handle uptime, backups, updates, and onboarding. Either way, endpoint evidence never leaves your machines until you sync.",
+    q: "What is the difference between self-hosted and managed?",
+    a: "Self-hosted means you deploy the dashboard on your own infrastructure, so the data stays under your control and the price is lower because you run the server. Managed means we host the dashboard, handle uptime, backups and updates. In both cases endpoint evidence never leaves your machines until you sync.",
   },
   {
     q: "What does the free tier include?",
-    a: "Full evidence collection across all 8 categories on Windows, macOS, or Linux, all 43 SOC 2 criteria with an overall evidence coverage score, and the coverage trend, on 1 machine for 1 user. Per-control scoring, remediation scripts, PDF reports, and the multi-machine dashboard are part of Pro.",
+    a: "Full collection across all eight categories on Windows, macOS or Linux, all 43 SOC 2 criteria with an overall coverage score, for one machine and one user. Per-control scoring, trend history, remediation scripts, PDF reports and the multi-machine dashboard are part of Pro.",
   },
   {
-    q: "Can I use ComplianceGuard for ISO 27001, HIPAA, or GDPR?",
-    a: "Yes. ComplianceGuard supports four frameworks: SOC 2 (43 criteria from the 2017 Trust Services Criteria), ISO/IEC 27001:2022 (all 93 Annex A controls), the HIPAA Security Rule (47 safeguards), and GDPR (38 obligations). The same OS-level evidence pass feeds all four.",
+    q: "Can I use it for ISO 27001, HIPAA or GDPR?",
+    a: "Yes. Five frameworks share one collection pass: SOC 2 (43 criteria), ISO/IEC 27001:2022 (93 controls), the HIPAA Security Rule (47 safeguards), GDPR (38 obligations) and NIST CSF 2.0 (98 of 106 subcategories).",
   },
   {
-    q: "Does a high score mean I'm compliant?",
-    a: "No, and we won't pretend otherwise. The score measures evidence coverage: whether the evidence types each criterion expects have been collected. It is not a legal or audit determination of compliance. Criteria that depend on organizational facts, like policy attestations or board oversight, stay not assessed until you upload that evidence. A SOC 2 opinion comes from a licensed CPA firm; ComplianceGuard gets you to that conversation prepared.",
+    q: "Does a high score mean I am compliant?",
+    a: "No. The score measures evidence coverage, meaning whether the evidence each criterion expects has been collected. It is not a legal or audit determination. Criteria that depend on organizational facts stay not assessed until you upload that evidence. The opinion comes from a licensed auditor.",
   },
   {
     q: "Do you store my AWS credentials?",
-    a: "Your credentials are encrypted at rest on your machine using HKDF-SHA256-derived Fernet keys and are read only at evidence-collection time.",
+    a: "They are encrypted at rest on your machine with HKDF-SHA256-derived Fernet keys, and read only during evidence collection.",
   },
   {
     q: "How does licensing work?",
-    a: "License keys use Ed25519 cryptographic signatures, verified entirely offline, with no license server and no phone-home. That's deliberate: licensing works in the same air-gapped environments the product is built for.",
+    a: "Licence keys are signed with Ed25519 and verified offline. There is no licence server and no phone-home, which is what makes the air gap possible.",
   },
 ];
 
 function PricingPage() {
   const [managed, setManaged] = useState(false);
 
+  const visible = managed ? TIERS.filter((t) => t.managedMonthly !== null) : TIERS;
+
   return (
-    <div className="min-h-screen flex flex-col bg-snow">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
       <main id="main" className="flex-1">
         <PageHero
@@ -66,185 +67,176 @@ function PricingPage() {
               No per-seat math.
             </>
           }
-          subtitle="One flat rate per deployment, billed annually. Run it on your own infrastructure, or let us host the dashboard for you."
-          ornament="grid"
+          subtitle="One rate per deployment, billed annually. Run the server yourself, or let us run it for you. Endpoint evidence stays on your machines either way."
         >
-          <div className="inline-flex items-center gap-1 p-1 rounded-full bg-snow border border-hairline">
-            <button
-              onClick={() => setManaged(false)}
-              aria-pressed={!managed}
-              className={`px-4 py-1.5 text-[13px] font-medium rounded-full transition ${
-                !managed ? "bg-ink text-white" : "text-ink-2"
-              }`}
-            >
-              Self-hosted
-            </button>
-            <button
-              onClick={() => setManaged(true)}
-              aria-pressed={managed}
-              className={`px-4 py-1.5 text-[13px] font-medium rounded-full transition ${
-                managed ? "bg-ink text-white" : "text-ink-2"
-              }`}
-            >
-              Managed hosting
-            </button>
+          <div className="seg" role="group" aria-label="Hosting model">
+            {[
+              { label: "Self-hosted", value: false },
+              { label: "Managed hosting", value: true },
+            ].map((opt) => (
+              <button
+                key={opt.label}
+                type="button"
+                onClick={() => setManaged(opt.value)}
+                aria-pressed={managed === opt.value}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
         </PageHero>
 
-        <section className="bg-snow pb-20">
-          <RevealGroup className="container-cg grid md:grid-cols-3 gap-5">
-            {TIERS.map((t) => {
-              const isManagedView = managed && t.managedMonthly !== null;
-              const monthly = isManagedView ? t.managedMonthly! : t.monthly;
-              const price = monthly === 0 ? "$0" : `$${monthly.toLocaleString("en-US")}`;
-              const cadence = monthly === 0 ? "forever" : "/month";
-              const sub =
-                monthly === 0
-                  ? managed
-                    ? "Desktop app, runs on your machine"
-                    : null
-                  : `billed annually · $${(monthly * 12).toLocaleString("en-US")}/yr${
-                      !managed && t.name === "Enterprise" ? " flat" : ""
-                    }`;
+        <section className="pb-20 md:pb-28">
+          <div
+            className={`container-cg grid gap-6 ${
+              managed ? "mx-auto max-w-[900px] md:grid-cols-2" : "md:grid-cols-3"
+            }`}
+          >
+            {visible.map((t, idx) => {
+              const live = managed && t.managedMonthly !== null;
+              const monthly = live ? (t.managedMonthly as number) : t.monthly;
+              const annual = monthly * 12;
+              const n = idx + 1;
+
               return (
-                <RevealItem key={t.name} className="relative">
-                  <div
-                    className={`${t.featured ? "card-snow" : "card-fog"} card-hover h-full p-8 flex flex-col`}
-                    style={t.featured ? { boxShadow: "0 0 0 2px var(--azure)" } : undefined}
-                  >
-                    {t.featured && (
-                      <span className="absolute -top-3 left-8 inline-flex items-center bg-azure text-white text-[11px] font-semibold px-2.5 py-1 rounded-full">
-                        Most popular
-                      </span>
-                    )}
-                    <p className="mono-tag mb-3">
-                      {t.name}
-                      {isManagedView ? " managed" : ""}
-                    </p>
-                    <div className="flex items-baseline gap-2">
-                      <span className="display-2 tabular-nums">{price}</span>
-                      <span className="text-ink-2">{cadence}</span>
-                    </div>
-                    {sub && <p className="mt-1 text-[13px] text-ink-2">{sub}</p>}
-                    <p className="mt-4 text-[15px] text-ink-2 leading-relaxed">{t.tagline}</p>
-                    <ul className="mt-6 space-y-3 text-[15px] text-ink flex-1">
-                      {t.features.map((x) => (
-                        <li key={x} className="flex gap-2">
-                          <Check
-                            size={16}
-                            className={`shrink-0 mt-1 ${t.featured ? "text-azure" : "text-ink-3"}`}
-                          />
-                          {x}
-                        </li>
-                      ))}
-                      {isManagedView && (
-                        <>
-                          <li className="flex gap-2">
-                            <Check size={16} className="shrink-0 mt-1 text-azure" />
-                            Zero server setup, and we handle uptime, backups, updates
-                          </li>
-                          <li className="flex gap-2">
-                            <Check size={16} className="shrink-0 mt-1 text-azure" />
-                            {t.name === "Enterprise"
-                              ? "Dedicated infrastructure + onboarding assistance"
-                              : "Onboarding assistance"}
-                          </li>
-                        </>
-                      )}
-                    </ul>
-                    <a
-                      href={t.cta.href}
-                      className={`mt-8 w-full text-center ${t.featured ? "btn-primary" : "btn-dark"}`}
-                      onClick={() =>
-                        trackConversion(
-                          t.name === "Free" ? "download_click" : "contact_sales_click",
-                          `pricing-${t.name.toLowerCase()}`,
-                        )
-                      }
-                    >
-                      {t.cta.label}
-                    </a>
+                <article
+                  key={t.name}
+                  className={`tier-sheet ${t.featured && !managed ? "lift" : ""}`}
+                >
+                  {t.featured && !managed && <span className="tier-seal">PRO</span>}
+
+                  <div className="tier-meta">
+                    <span>{live ? "MANAGED HOSTING" : "SELF-HOSTED"}</span>
+                    <span>{String(n).padStart(2, "0")}</span>
                   </div>
-                </RevealItem>
+
+                  <h2 className="mt-5 text-[17px] font-semibold tracking-[-0.02em]">
+                    {t.name}
+                    {live ? " managed" : ""}
+                  </h2>
+
+                  <div className="tier-price">
+                    <b>${monthly.toLocaleString("en-US")}</b>
+                    <span>{monthly === 0 ? "forever" : "/month"}</span>
+                  </div>
+
+                  <p className="tier-annual">
+                    {monthly === 0
+                      ? "NO CARD · NO ACCOUNT"
+                      : `$${annual.toLocaleString("en-US")} BILLED ANNUALLY`}
+                  </p>
+
+                  <p className="mt-5 max-w-[32ch] text-[14px] leading-[1.55] text-ink-2">
+                    {t.tagline}
+                  </p>
+
+                  <ul className="mt-6 flex-1">
+                    {t.features.map((x) => (
+                      <li key={x} className="border-t border-[var(--hairline)] py-2.5 text-[13px] leading-[1.5] text-ink-2">
+                        {x}
+                      </li>
+                    ))}
+                    {live && (
+                      <>
+                        <li className="border-t border-[var(--hairline)] py-2.5 text-[13px] leading-[1.5] text-ink-2">
+                          Zero server setup. Uptime, backups and updates handled
+                        </li>
+                        <li className="border-t border-[var(--hairline)] py-2.5 text-[13px] leading-[1.5] text-ink-2">
+                          {t.name === "Enterprise"
+                            ? "Dedicated infrastructure and onboarding"
+                            : "Onboarding assistance"}
+                        </li>
+                      </>
+                    )}
+                  </ul>
+
+                  <a
+                    href={t.cta.href}
+                    className={`${t.featured ? "btn-primary" : "btn-outline"} mt-8 w-full`}
+                    onClick={() =>
+                      trackConversion(
+                        t.name === "Free" ? "download_click" : "contact_sales_click",
+                        `pricing-${t.name.toLowerCase()}${live ? "-managed" : ""}`,
+                      )
+                    }
+                  >
+                    {t.cta.label}
+                  </a>
+                </article>
               );
             })}
-          </RevealGroup>
+          </div>
 
-          <Reveal>
-            <p className="mt-10 text-center caption text-ink-3 max-w-2xl mx-auto">
-              Self-hosted: your data stays entirely on your infrastructure. Managed: we host the
-              dashboard, and your endpoint evidence still never leaves your machines until you sync.
+          <div className="container-cg mt-10">
+            <p className="max-w-[64ch] text-[12.5px] leading-[1.6] text-ink-3">
+              Self-hosted keeps the server on your infrastructure. Managed hosting moves the
+              dashboard to us. Endpoint evidence stays on your machines either way, until you sync.
+              Prices are per deployment, billed annually.
             </p>
-          </Reveal>
-
-          {/* Enterprise air-gapped band */}
-          <div className="container-cg mt-14">
-            <Reveal>
-              <div className="finish-azure on-dark relative overflow-hidden rounded-xl p-10 md:p-14 text-white flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-                <div className="relative max-w-2xl">
-                  <p className="mono-tag mb-3" style={{ color: "var(--azure-bright)" }}>
-                    Enterprise
-                  </p>
-                  <h3 className="display-3" style={{ color: "var(--snow)" }}>
-                    Air-gapped, tamper-evident, fully sovereign.
-                  </h3>
-                  <p className="mt-4 text-[15px] text-white/75 leading-relaxed">
-                    SHA-256 hash-chained audit log, RBAC (admin + auditor), custom PDF branding,
-                    NDJSON data export, and a hardened Docker bundle with zero outbound calls. For
-                    regulated industries, government, NHS/healthcare, legal, and finance.
-                  </p>
-                </div>
-                <a
-                  href={salesMailto("ComplianceGuard Enterprise")}
-                  className="relative btn-on-navy shrink-0"
-                  onClick={() => trackConversion("contact_sales_click", "pricing-enterprise-band")}
-                >
-                  Contact Sales
-                </a>
-              </div>
-            </Reveal>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section className="bg-fog py-24">
-          <div className="container-cg max-w-3xl">
-            <Reveal>
-              <p className="mono-tag mb-3">FAQ</p>
-              <h2 className="display-2">Common questions.</h2>
-            </Reveal>
-            <div className="mt-10 space-y-2">
-              {faqs.map((f, i) => (
-                <Reveal key={f.q} delay={i * 0.04}>
-                  <FaqItem q={f.q} a={f.a} />
-                </Reveal>
-              ))}
+        <section className="on-dark bg-ink">
+          <div className="container-cg py-16 md:py-20">
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div>
+                <p className="mono-tag">Enterprise</p>
+                <h2 className="display-2 mt-4 max-w-[26ch] text-white">
+                  Air-gapped, <span className="whitespace-nowrap">tamper-evident</span>, fully
+                  sovereign.
+                </h2>
+                <p className="mt-5 max-w-[56ch] text-[15px] leading-[1.65] text-white/65">
+                  SHA-256 hash-chained audit log, admin and auditor roles, custom PDF branding,
+                  NDJSON export and a hardened Docker bundle with zero outbound calls.
+                </p>
+              </div>
+              <a
+                href={salesMailto("ComplianceGuard Enterprise")}
+                className="btn-on-navy shrink-0"
+                onClick={() => trackConversion("contact_sales_click", "pricing-enterprise-band")}
+              >
+                Contact sales
+              </a>
             </div>
           </div>
         </section>
 
-        {/* Closing CTA */}
-        <section className="bg-snow py-20">
-          <Reveal>
-            <div className="container-cg text-center max-w-2xl">
-              <h2 className="display-2">Start with the free scan.</h2>
-              <p className="mt-3 text-ink-2">
-                Download, run the readiness scan, and see exactly where you stand in minutes.
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
+        <section className="bg-[var(--fog)]">
+          <div className="container-cg py-24 md:py-32">
+            <div className="grid gap-10 lg:grid-cols-[20rem_1fr] lg:gap-20">
+              <div>
+                <h2 className="display-2">Common questions.</h2>
+                <p className="mt-4 max-w-[26ch] text-[14px] leading-[1.6] text-ink-2">
+                  What buyers ask before they install anything.
+                </p>
+              </div>
+              <div className="border-t border-ink">
+                {FAQS.map((f, i) => (
+                  <FaqItem key={f.q} q={f.q} a={f.a} defaultOpen={i === 0} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div className="container-cg py-24 md:py-32">
+            <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+              <h2 className="display-2 max-w-[18ch]">Start with the free scan.</h2>
+              <div className="flex flex-col gap-3 sm:flex-row">
                 <a
                   href={DOWNLOAD_URL}
                   className="btn-primary"
                   onClick={() => trackConversion("download_click", "pricing-closing")}
                 >
-                  Download Free
+                  Download for free
                 </a>
-                <Link to="/" className="btn-ghost">
-                  Back to Home
+                <Link to="/" className="btn-outline">
+                  Back to home
                 </Link>
               </div>
             </div>
-          </Reveal>
+          </div>
         </section>
       </main>
       <Footer />
@@ -252,26 +244,34 @@ function PricingPage() {
   );
 }
 
-function FaqItem({ q, a }: { q: string; a: string }) {
-  const [open, setOpen] = useState(false);
+function FaqItem({ q, a, defaultOpen }: { q: string; a: string; defaultOpen?: boolean }) {
+  const [open, setOpen] = useState(!!defaultOpen);
   return (
-    <div className="card-snow overflow-hidden">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-      >
-        <span className="text-[16px] font-medium text-ink">{q}</span>
-        <ChevronDown
-          size={18}
-          className={`text-ink-3 transition-transform ${open ? "rotate-180" : ""}`}
-        />
-      </button>
+    <div className="border-b border-hairline">
+      <h3>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="flex w-full items-start justify-between gap-6 py-5 text-left"
+        >
+          <span className="max-w-[52ch] text-[16px] font-medium leading-snug tracking-[-0.015em] text-ink">
+            {q}
+          </span>
+          <Plus
+            size={16}
+            aria-hidden
+            className="mt-1 shrink-0 text-ink-3 transition-transform duration-200"
+            style={{ transform: open ? "rotate(45deg)" : undefined }}
+          />
+        </button>
+      </h3>
       <div
-        className="grid transition-[grid-template-rows] duration-300 ease-out"
-        style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
+        className="grid transition-[grid-template-rows] duration-300"
+        style={{ gridTemplateRows: open ? "1fr" : "0fr", transitionTimingFunction: "var(--ease-out)" }}
       >
         <div className="overflow-hidden">
-          <p className="px-6 pb-6 text-[15px] text-ink-2 leading-[1.7]">{a}</p>
+          <p className="max-w-[64ch] pb-6 pr-8 text-[14.5px] leading-[1.7] text-ink-2">{a}</p>
         </div>
       </div>
     </div>

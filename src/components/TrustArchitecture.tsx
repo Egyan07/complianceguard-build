@@ -1,105 +1,100 @@
-import { Lock, Award, KeyRound, Code2 } from "lucide-react";
-import { Reveal } from "./Reveal";
-import { EvidenceFlow } from "./EvidenceFlow";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
 /**
- * Trust band: the data-sovereignty architecture, visualized — every source of
- * evidence streams inward to a local store that never leaves the customer's
- * network boundary.
+ * The boundary. Three plain nodes on one line, an empty outbound path, and
+ * the numbers that follow from it. No heavy frame: the absence is the point,
+ * so it is drawn as whitespace rather than as a box.
  */
 
-const stats = [
-  { stat: "0", label: "bytes uploaded to our servers" },
-  { stat: "100%", label: "of evidence stays on your machine" },
-  { stat: "AES-256", label: "credential encryption at rest" },
+const NODES: [string, string][] = [
+  ["Endpoint", "Windows, macOS, Linux"],
+  ["Local store", "Hashed evidence, on disk"],
+  ["Export", "PDF report, NDJSON"],
 ];
 
-const trust = [
-  {
-    n: "01",
-    icon: Award,
-    title: "AICPA TSC-mapped",
-    body: "Every criterion mapped to the Trust Services Criteria, in the structure auditors expect for SOC 2 readiness.",
-  },
-  {
-    n: "02",
-    icon: KeyRound,
-    title: "Offline-verified licensing",
-    body: "Ed25519 public-key license verification with no license server and no phone-home, which fits the air-gap story.",
-  },
-  {
-    n: "03",
-    icon: Code2,
-    title: "Source-available, BSL 1.1",
-    body: "You can read the code that reads your system. Every line of evidence collection and scoring logic is auditable.",
-  },
+const CLAIMS: [string, string][] = [
+  [
+    "Offline licence check",
+    "Ed25519 public-key verification with no licence server and no phone-home, which is what makes an air gap possible.",
+  ],
+  [
+    "Mapped to the criteria",
+    "Every SOC 2 criterion is stored in the structure auditors expect, so a coverage figure traces back to the criterion it belongs to.",
+  ],
+  [
+    "Source available",
+    "BSL 1.1. The code that reads your system is the code you can read, line by line.",
+  ],
 ];
 
 export function TrustArchitecture() {
   return (
-    <section className="bg-fog py-24 md:py-32">
-      <div className="container-cg">
-        <Reveal className="max-w-3xl">
-          <p className="eyebrow mb-4">Architecture</p>
-          <h2 className="display-2">
-            Nothing leaves your network.
-            <br />
-            Ever.
-          </h2>
-          <p className="mt-6 body-lg text-ink-2 max-w-2xl">
-            Every byte of evidence stays inside the boundary you control. We don&rsquo;t have a
-            database for your data, because we never see it.
-          </p>
-        </Reveal>
+    <section className="bg-[var(--fog)]">
+      <div className="container-cg py-24 md:py-32">
+        <h2 className="display-2 max-w-[18ch]">Evidence never leaves your network.</h2>
+        <p className="body-lg mt-6 max-w-[52ch] text-ink-2">
+          There is no database of customer evidence to leak, because the collection never reaches
+          us.
+        </p>
 
-        {/* The boundary */}
-        <Reveal delay={0.1} className="mt-14">
-          <div
-            className="relative rounded-[20px] p-7 md:p-12"
-            style={{ border: "2px dashed rgba(0,113,227,0.4)" }}
-          >
-            <span className="absolute -top-3 left-8 inline-flex items-center gap-1.5 bg-fog px-3 text-[12px] font-semibold uppercase tracking-wider text-azure">
-              <Lock size={12} strokeWidth={2.5} aria-hidden />
-              Your network boundary
-            </span>
-
-            <div className="pt-4 pb-2">
-              <EvidenceFlow />
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <p
-                    className="text-[32px] font-semibold text-ink leading-none"
-                    style={{ fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}
-                  >
-                    {s.stat}
-                  </p>
-                  <p className="mt-2 text-[14px] text-ink-2">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Trust pillars — numbered rows, distinct from the icon-card grids */}
-        <div className="mt-16 border-t border-hairline">
-          {trust.map((t, i) => (
-            <Reveal key={t.title} delay={i * 0.05}>
-              <div className="flex items-start gap-5 py-7 border-b border-hairline">
-                <span aria-hidden className="font-mono text-[13px] text-ink-3 pt-1 w-9 shrink-0">
-                  {t.n}
-                </span>
-                <t.icon size={19} className="text-azure shrink-0 mt-1" strokeWidth={2} />
-                <div>
-                  <h3 className="text-[18px] font-semibold text-ink">{t.title}</h3>
-                  <p className="mt-1.5 text-[15px] text-ink-2 leading-[1.65] max-w-2xl">{t.body}</p>
-                </div>
+        <div className="mt-14 grid gap-6 border-y border-hairline py-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-center md:gap-4">
+          {NODES.map(([label, detail], i) => (
+            <div key={label} className="contents">
+              <div>
+                <p className="font-mono text-[11px] text-ink-3">{label}</p>
+                <p className="mt-1 text-[15px] text-ink">{detail}</p>
               </div>
-            </Reveal>
+              {i < NODES.length - 1 && (
+                <div className="hidden md:block" aria-hidden>
+                  <svg width="72" height="8" viewBox="0 0 72 8" fill="none">
+                    <path d="M0 4h64" stroke="var(--ink-3)" strokeWidth="1" />
+                    <path d="M64 4l-6-3v6l6-3z" fill="var(--ink-3)" />
+                  </svg>
+                </div>
+              )}
+            </div>
           ))}
         </div>
+
+        <div className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <span className="font-mono text-[11px] text-ink">Outbound</span>
+          <span className="text-[14px] text-ink-2">
+            None. No telemetry, no licence check, no sync. Enterprise ships as an offline bundle.
+          </span>
+        </div>
+
+        <dl className="mt-14 grid gap-8 sm:grid-cols-3">
+          {[
+            ["0", "bytes of evidence uploaded to us"],
+            ["100%", "of evidence stays on the machine"],
+            ["AES-256", "local storage encryption"],
+          ].map(([value, label]) => (
+            <div key={label}>
+              <dt className="tnum text-[32px] font-semibold leading-none tracking-[-0.03em] text-ink">
+                {value}
+              </dt>
+              <dd className="mt-2 max-w-[24ch] text-[13.5px] leading-[1.5] text-ink-2">{label}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-14 border-t border-ink">
+          {CLAIMS.map(([title, body]) => (
+            <div
+              key={title}
+              className="grid gap-1 border-b border-hairline py-5 md:grid-cols-[16rem_1fr] md:gap-10"
+            >
+              <h3 className="text-[15px] font-semibold text-ink">{title}</h3>
+              <p className="max-w-[64ch] text-[14.5px] leading-[1.65] text-ink-2">{body}</p>
+            </div>
+          ))}
+        </div>
+
+        <Link to="/trust" className="ref-link mt-8 text-[15px]">
+          Read the trust center
+          <ArrowRight size={15} aria-hidden />
+        </Link>
       </div>
     </section>
   );

@@ -22,6 +22,7 @@ import { Route as ResourcesVantaAlternativeRouteImport } from './routes/resource
 import { Route as ResourcesSoc2ChecklistRouteImport } from './routes/resources/soc2-checklist'
 import { Route as RVantaAlternativeRouteImport } from './routes/r/vanta-alternative'
 import { Route as RSoc2ChecklistRouteImport } from './routes/r/soc2-checklist'
+import { Route as ApiSubscribeRouteImport } from './routes/api/subscribe'
 
 const TrustRoute = TrustRouteImport.update({
   id: '/trust',
@@ -89,6 +90,11 @@ const RSoc2ChecklistRoute = RSoc2ChecklistRouteImport.update({
   path: '/r/soc2-checklist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSubscribeRoute = ApiSubscribeRouteImport.update({
+  id: '/api/subscribe',
+  path: '/api/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
+  '/api/subscribe': typeof ApiSubscribeRoute
   '/r/soc2-checklist': typeof RSoc2ChecklistRoute
   '/r/vanta-alternative': typeof RVantaAlternativeRoute
   '/resources/soc2-checklist': typeof ResourcesSoc2ChecklistRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByTo {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
+  '/api/subscribe': typeof ApiSubscribeRoute
   '/r/soc2-checklist': typeof RSoc2ChecklistRoute
   '/r/vanta-alternative': typeof RVantaAlternativeRoute
   '/resources/soc2-checklist': typeof ResourcesSoc2ChecklistRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/security': typeof SecurityRoute
   '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
+  '/api/subscribe': typeof ApiSubscribeRoute
   '/r/soc2-checklist': typeof RSoc2ChecklistRoute
   '/r/vanta-alternative': typeof RVantaAlternativeRoute
   '/resources/soc2-checklist': typeof ResourcesSoc2ChecklistRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/terms'
     | '/trust'
+    | '/api/subscribe'
     | '/r/soc2-checklist'
     | '/r/vanta-alternative'
     | '/resources/soc2-checklist'
@@ -162,6 +172,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/terms'
     | '/trust'
+    | '/api/subscribe'
     | '/r/soc2-checklist'
     | '/r/vanta-alternative'
     | '/resources/soc2-checklist'
@@ -177,6 +188,7 @@ export interface FileRouteTypes {
     | '/security'
     | '/terms'
     | '/trust'
+    | '/api/subscribe'
     | '/r/soc2-checklist'
     | '/r/vanta-alternative'
     | '/resources/soc2-checklist'
@@ -193,6 +205,7 @@ export interface RootRouteChildren {
   SecurityRoute: typeof SecurityRoute
   TermsRoute: typeof TermsRoute
   TrustRoute: typeof TrustRoute
+  ApiSubscribeRoute: typeof ApiSubscribeRoute
   RSoc2ChecklistRoute: typeof RSoc2ChecklistRoute
   RVantaAlternativeRoute: typeof RVantaAlternativeRoute
   ResourcesSoc2ChecklistRoute: typeof ResourcesSoc2ChecklistRoute
@@ -293,6 +306,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RSoc2ChecklistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/subscribe': {
+      id: '/api/subscribe'
+      path: '/api/subscribe'
+      fullPath: '/api/subscribe'
+      preLoaderRoute: typeof ApiSubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -305,6 +325,7 @@ const rootRouteChildren: RootRouteChildren = {
   SecurityRoute: SecurityRoute,
   TermsRoute: TermsRoute,
   TrustRoute: TrustRoute,
+  ApiSubscribeRoute: ApiSubscribeRoute,
   RSoc2ChecklistRoute: RSoc2ChecklistRoute,
   RVantaAlternativeRoute: RVantaAlternativeRoute,
   ResourcesSoc2ChecklistRoute: ResourcesSoc2ChecklistRoute,
