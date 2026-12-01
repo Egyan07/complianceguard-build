@@ -53,7 +53,7 @@ const FRAMEWORKS: [string, string, string, string][] = [
   ["ISO/IEC 27001:2022", "93", "controls", "The complete Annex A. The withdrawn 2013 definition is archived so historical evaluations render unchanged."],
   ["HIPAA Security Rule", "47", "safeguards", "Administrative, physical and technical safeguards across all five 45 CFR Part 164 sections."],
   ["GDPR", "38", "obligations", "Obligations classified by what endpoint evidence can establish. Organizational duties are never scored as done because a scan ran."],
-  ["NIST CSF 2.0", "98", "of 106", "98 subcategories, with Recover's eight still to come. Identify and Protect are named control by control."],
+  ["NIST CSF 2.0", "106", "subcategories", "All six functions from Govern to Recover. Recovery sits at manual upload, because a scan cannot verify that a restore worked."],
 ];
 
 const HONESTY: [string, string][] = [

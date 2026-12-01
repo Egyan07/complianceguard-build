@@ -92,7 +92,7 @@ export const TIERS: Tier[] = [
     managedMonthly: 229,
     tagline: "Everything you need to walk into the audit with a complete evidence pack.",
     features: [
-      "SOC 2 (43 criteria) · ISO 27001:2022 (93) · HIPAA (47) · GDPR (38) · NIST CSF 2.0 (98 of 106)",
+      "SOC 2 (43 criteria) · ISO 27001:2022 (93) · HIPAA (47) · GDPR (38) · NIST CSF 2.0 (106)",
       "Per-control scoring, gaps, and remediation scripts",
       "Control heatmap and evidence coverage trend per framework",
       "Manual evidence upload + evaluation history",

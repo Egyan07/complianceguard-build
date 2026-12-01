@@ -33,7 +33,7 @@ const FAQS = [
   },
   {
     q: "Can I use it for ISO 27001, HIPAA or GDPR?",
-    a: "Yes. Five frameworks share one collection pass: SOC 2 (43 criteria), ISO/IEC 27001:2022 (93 controls), the HIPAA Security Rule (47 safeguards), GDPR (38 obligations) and NIST CSF 2.0 (98 of 106 subcategories).",
+    a: "Yes. Five frameworks share one collection pass: SOC 2 (43 criteria), ISO/IEC 27001:2022 (93 controls), the HIPAA Security Rule (47 safeguards), GDPR (38 obligations) and NIST CSF 2.0 (106 subcategories).",
   },
   {
     q: "Does a high score mean I am compliant?",

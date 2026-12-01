@@ -11,7 +11,7 @@ import { Link } from "@tanstack/react-router";
  */
 
 const FACTS: [string, string][] = [
-  ["319", "controls, obligations and subcategories from one pass"],
+  ["327", "controls, obligations and subcategories from one pass"],
   ["0 bytes", "of evidence uploaded to us. It stays on the host"],
   ["5", "frameworks reading from the same collection engine"],
 ];

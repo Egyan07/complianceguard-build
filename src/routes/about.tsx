@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
 
 const STATS: [string, string][] = [
   ["1,365", "tests passing across the stack"],
-  ["319", "controls, obligations and subcategories"],
+  ["327", "controls, obligations and subcategories"],
   ["8", "evidence categories per machine"],
   ["3", "operating systems supported"],
   ["7", "CI jobs in the main pipeline"],

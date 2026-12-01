@@ -1,7 +1,8 @@
 /**
  * Framework coverage as an index: one row each, the count set large and
- * tabular so the columns line up and can be compared by eye. The NIST row
- * prints what it does not cover, because the gap is the credible part.
+ * tabular so the columns line up and can be compared by eye. The optional gap
+ * field stays for a framework that is only partly mapped. NIST is complete
+ * now, so no row sets it.
  */
 
 const FRAMEWORKS: {
@@ -43,10 +44,9 @@ const FRAMEWORKS: {
   {
     code: "NIST CSF 2.0",
     title: "Govern through Recover",
-    body: "Recovery functions that no endpoint scan can evidence alone are left out, and said so.",
-    count: "98",
-    unit: "of 106 subcategories",
-    gap: "8 not covered",
+    body: "All six functions, complete. Recovery is evidence you upload, because no scan can verify that a restore worked.",
+    count: "106",
+    unit: "subcategories",
   },
 ];
 
