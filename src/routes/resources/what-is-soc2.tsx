@@ -338,8 +338,8 @@ function WhatIsSoc2Page() {
                 or in addition to, SOC 2. If you work with healthcare data, HIPAA compliance is
                 mandatory. ComplianceGuard supports five frameworks from the same evidence
                 collection run: alongside its 43 SOC 2 criteria, it scores all 93 ISO/IEC 27001:2022
-                Annex A controls, 47 HIPAA safeguards, and 38 GDPR obligations. One scan, four
-                reports.
+                Annex A controls, 51 HIPAA safeguards, 38 GDPR obligations and all 106 NIST CSF 2.0
+                subcategories. One scan, five reports.
               </p>
             </Section>
 

@@ -31,7 +31,7 @@ const FRAMEWORKS: {
     code: "HIPAA",
     title: "Security Rule, 45 CFR Part 164",
     body: "Required and addressable safeguards across all five sections.",
-    count: "47",
+    count: "51",
     unit: "safeguards",
   },
   {

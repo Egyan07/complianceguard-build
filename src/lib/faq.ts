@@ -3,7 +3,7 @@
 export const FAQS = [
   {
     q: "Which frameworks does ComplianceGuard cover?",
-    a: "Four, from a single collection pass: SOC 2 (43 criteria from the 2017 Trust Services Criteria), ISO/IEC 27001:2022 (all 93 Annex A controls), the HIPAA Security Rule (47 safeguards), and GDPR (38 obligations). The same OS-level evidence feeds all four, each scored by evidence coverage rather than a checkbox claim of compliance.",
+    a: "Five, from a single collection pass: SOC 2 (43 criteria from the 2017 Trust Services Criteria), ISO/IEC 27001:2022 (all 93 Annex A controls), the HIPAA Security Rule (51 safeguards), GDPR (38 obligations) and NIST CSF 2.0 (all 106 subcategories). The same OS-level evidence feeds all five, each scored by evidence coverage rather than a checkbox claim of compliance.",
   },
   {
     q: "Will auditors accept the evidence pack?",

@@ -180,7 +180,7 @@ export function VantaAlternativePage() {
             <p className="mt-4 text-[17px] text-ink-2 leading-[1.65]">
               ComplianceGuard takes the opposite architectural position. It installs on the endpoint
               itself, reads the operating system directly, scores what it finds against 43 SOC 2
-              criteria (plus all 93 ISO 27001:2022 Annex A controls, 47 HIPAA safeguards, and 38
+              criteria (plus all 93 ISO 27001:2022 Annex A controls, 51 HIPAA safeguards, and 38
               GDPR obligations), and never sends a byte anywhere. This page compares the two
               honestly, including the cases where Vanta is genuinely the better fit.
             </p>
